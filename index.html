@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>UNDERGROUND: CHOP & DRIFT</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg-main: #111317;
@@ -658,6 +659,19 @@
       gap: 8px;
     }
 
+    /* CONTRACT BANNER */
+    .contract-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--cyan);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
     /* TOAST LOG */
     #toastBox {
       position: fixed;
@@ -690,6 +704,7 @@
     <div class="brand">
       <span class="brand-tag">NIGHT OPS</span>
       <span class="brand-title">UNDERGROUND: CHOP &amp; DRIFT</span>
+      <span class="badge badge-pi" id="uiRankBadge">НОВИЧОК</span>
     </div>
     <div class="stats-bar">
       <div class="stat-box"><span class="stat-label">Кэш</span><span class="stat-val c-cash" id="uiCash">$0</span></div>
@@ -715,10 +730,24 @@
       <div class="section-head">
         <div>
           <div class="section-title">Ночные рейды — Выбор района</div>
-          <div class="section-sub">Выйди на дело, взломай иммобилайзер и загони тачку в отстойник. Осторожно: есть 20% шанс, что тебя заметят прохожие!</div>
+          <div class="section-sub">Выйди на дело, взломай иммобилайзер и загони тачку в отстойник. Осторожно: есть 10% шанс, что тебя заметят прохожие!</div>
         </div>
         <div class="badge" id="garageSlotsBadge">Мест в гараже: 1 / 5</div>
       </div>
+
+      <!-- СПЕЦЗАКАЗ СИНДИКАТА -->
+      <div class="contract-box" id="contractBanner">
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--cyan); font-weight:800;">СРОЧНЫЙ ЗАКАЗ ПЕРЕКУПА (БОНУС x2.2 К ЦЕНЕ)</div>
+          <div style="font-family:var(--font-mono); font-size:14px; font-weight:800; margin-top:2px;" id="contractTargetName">Ищем: ...</div>
+          <div style="font-size:11px; color:var(--text-muted);" id="contractTargetHint">Угони нужную модель, перебей VIN и сдай по контракту.</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-lime" id="btnDeliverContract" disabled onclick="deliverContractCar()">СДАТЬ ПО ЗАКАЗУ</button>
+          <button class="btn" style="font-size:11px;" onclick="rerollContract()">СМЕНИТЬ ($150)</button>
+        </div>
+      </div>
+
       <div class="grid-2" id="districtsGrid"></div>
     </section>
 
@@ -914,6 +943,51 @@
     }
 
     // ============================================================================
+    // ИНИЦИАЛИЗАЦИЯ TELEGRAM MINI APP SDK + ВИБРООТКЛИК
+    // ============================================================================
+    const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tgApp) {
+      try {
+        tgApp.ready();
+        tgApp.expand();
+        tgApp.setHeaderColor('#181B20');
+        tgApp.setBackgroundColor('#111317');
+      } catch (e) {}
+    }
+
+    function triggerHaptic(style = 'light') {
+      try {
+        if (tgApp && tgApp.HapticFeedback) {
+          if (style === 'success' || style === 'error' || style === 'warning') {
+            tgApp.HapticFeedback.notificationOccurred(style);
+          } else {
+            tgApp.HapticFeedback.impactOccurred(style);
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ============================================================================
+    // РАНГИ ИГРОКА ПО РЕПУТАЦИИ
+    // ============================================================================
+    const PLAYER_RANKS = [
+      { minRep: 0, title: 'ШЕСТЁРКА' },
+      { minRep: 40, title: 'БЕГУНОК' },
+      { minRep: 120, title: 'МЕДВЕЖАТНИК' },
+      { minRep: 280, title: 'АВТОРИТЕТ' },
+      { minRep: 600, title: 'КОРОЛЬ НОЧИ' },
+      { minRep: 1200, title: 'ЛЕГЕНДА СИНДИКАТА' }
+    ];
+
+    function getPlayerRank(rep) {
+      let current = PLAYER_RANKS[0].title;
+      for (const r of PLAYER_RANKS) {
+        if (rep >= r.minRep) current = r.title;
+      }
+      return current;
+    }
+
+    // ============================================================================
     // КОНСТАНТЫ ТЮРЬМЫ И ВЗЯТКИ
     // ============================================================================
     const WITNESS_SPOTTED_CHANCE = 0.10; // 10% шанс при взломе, что спалят прохожие
@@ -938,10 +1012,10 @@
     ];
 
     const DISTRICTS = [
-      { id: 'slums', name: 'Промзона и Гаражи', reqRep: 0, heatGain: 12, bribeCost: 400, pool: ['vaz_2107', 'civic_eg6'], desc: 'Старые замки, минимум патрулей. Идеально для старта.' },
-      { id: 'docks', name: 'Ночные Доки', reqRep: 30, heatGain: 20, bribeCost: 1100, pool: ['civic_eg6', 'e36_coupe', 'silvia_s15'], desc: 'Стритрейсерские корчи у причалов. Средний риск облавы.' },
-      { id: 'downtown', name: 'Финансовый Центр', reqRep: 100, heatGain: 28, bribeCost: 2800, pool: ['charger_rt', 'skyline_r34', 'supra_a80'], desc: 'Охраняемые паркинги бизнес-центров. Серьёзные тачки.' },
-      { id: 'hills', name: 'Вайнвуд-Хиллз', reqRep: 250, heatGain: 38, bribeCost: 6500, pool: ['g_wagon', 'porsche_gt3', 'huracan_evo'], desc: 'Особняки элиты. Спутниковые сигналки и перехватчики.' }
+      { id: 'slums', name: 'Промзона и Гаражи', reqRep: 0, heatGain: 12, bribeCost: 400, pins: 3, pinSpeed: 1.5, pool: ['vaz_2107', 'civic_eg6'], desc: 'Старые замки, минимум патрулей. Идеально для старта.' },
+      { id: 'docks', name: 'Ночные Доки', reqRep: 30, heatGain: 20, bribeCost: 1100, pins: 4, pinSpeed: 1.9, pool: ['civic_eg6', 'e36_coupe', 'silvia_s15'], desc: 'Стритрейсерские корчи у причалов. Средний риск облавы.' },
+      { id: 'downtown', name: 'Финансовый Центр', reqRep: 100, heatGain: 28, bribeCost: 2800, pins: 5, pinSpeed: 2.3, pool: ['charger_rt', 'skyline_r34', 'supra_a80'], desc: 'Охраняемые паркинги бизнес-центров. Серьёзные тачки.' },
+      { id: 'hills', name: 'Вайнвуд-Хиллз', reqRep: 250, heatGain: 38, bribeCost: 6500, pins: 6, pinSpeed: 2.7, pool: ['g_wagon', 'porsche_gt3', 'huracan_evo'], desc: 'Особняки элиты. Спутниковые сигналки и перехватчики.' }
     ];
 
     const RIVALS = [
@@ -991,6 +1065,7 @@
       heat: 0,
       maxSlots: 5,
       jailedUntil: 0,
+      contractCarId: 'civic_eg6',
       ownedCosmetics: [],
       activeCarUid: null,
       garage: []
@@ -1055,6 +1130,79 @@
         const clean = state.garage.find(c => !c.isHot) || state.garage[0];
         state.activeCarUid = clean ? clean.uid : null;
       }
+      if (!state.contractCarId) {
+        pickNewContract();
+      }
+    }
+
+    function pickNewContract() {
+      // Подбираем машину в контракт из открытых игроку районов
+      const unlockedPools = DISTRICTS.filter(d => state.rep >= d.reqRep).flatMap(d => d.pool);
+      const uniqueIds = [...new Set(unlockedPools.length ? unlockedPools : ['vaz_2107', 'civic_eg6'])];
+      state.contractCarId = uniqueIds[Math.floor(Math.random() * uniqueIds.length)];
+    }
+
+    window.rerollContract = function() {
+      if (state.cash < 150) {
+        toast('Нужно $150, чтобы обновить заказ у перекупа!', 'var(--danger)');
+        return;
+      }
+      state.cash -= 150;
+      pickNewContract();
+      playTone(520, 'triangle', 0.1);
+      triggerHaptic('light');
+      saveGame();
+      renderAll();
+    };
+
+    window.deliverContractCar = function() {
+      if (state.garage.length <= 1) {
+        toast('Оставь хотя бы одну машину в гараже!', 'var(--danger)');
+        return;
+      }
+      const matchIdx = state.garage.findIndex(c => c.carId === state.contractCarId && !c.isHot);
+      if (matchIdx === -1) {
+        toast('Нужна чистая (не в розыске) машина нужной модели!', 'var(--danger)');
+        return;
+      }
+      const car = state.garage[matchIdx];
+      const base = CAR_CATALOG.find(c => c.id === car.carId);
+      const rewardCash = Math.round(base.value * 2.2);
+      const rewardRep = base.tier * 25;
+
+      state.garage.splice(matchIdx, 1);
+      state.cash += rewardCash;
+      state.rep += rewardRep;
+      if (state.activeCarUid === car.uid) {
+        const nextClean = state.garage.find(c => !c.isHot) || state.garage[0];
+        state.activeCarUid = nextClean ? nextClean.uid : null;
+      }
+      pickNewContract();
+      playTone(860, 'triangle', 0.22);
+      triggerHaptic('success');
+      toast(`Контракт выполнен! Получено $${rewardCash.toLocaleString()} и +${rewardRep} REP!`, 'var(--lime)');
+      saveGame();
+      renderAll();
+    };
+    function updateHeader() {
+      document.getElementById('uiCash').textContent = '$' + state.cash.toLocaleString();
+      document.getElementById('uiParts').textContent = state.parts;
+      document.getElementById('uiTokens').textContent = state.tokens + ' SC';
+      document.getElementById('uiRep').textContent = state.rep;
+      document.getElementById('uiHeat').textContent = state.heat + '%';
+      document.getElementById('uiRankBadge').textContent = getPlayerRank(state.rep);
+      document.getElementById('btnLayLow').disabled = state.cash < 250 || state.heat === 0;
+      document.getElementById('garageSlotsBadge').textContent = `Мест в гараже: ${state.garage.length} / ${state.maxSlots}`;
+
+      // Обновление баннера контракта
+      const targetBase = CAR_CATALOG.find(c => c.id === state.contractCarId) || CAR_CATALOG[0];
+      const matchingCar = state.garage.find(c => c.carId === state.contractCarId && !c.isHot);
+      const canDeliver = Boolean(matchingCar) && state.garage.length > 1;
+      const contractPrize = Math.round(targetBase.value * 2.2);
+
+      document.getElementById('contractTargetName').textContent = `Цель: ${targetBase.name} — Награда: $${contractPrize.toLocaleString()} + ${targetBase.tier * 25} REP`;
+      document.getElementById('btnDeliverContract').disabled = !canDeliver;
+      document.getElementById('btnDeliverContract').textContent = canDeliver ? `СДАТЬ ЗА $${contractPrize.toLocaleString()}` : 'НЕТ ЧИСТОЙ ТАЧКИ';
     }
 
     // ============================================================================
@@ -1524,18 +1672,8 @@
       renderAll();
     });
 
-    function updateHeader() {
-      document.getElementById('uiCash').textContent = '$' + state.cash.toLocaleString();
-      document.getElementById('uiParts').textContent = state.parts;
-      document.getElementById('uiTokens').textContent = state.tokens + ' SC';
-      document.getElementById('uiRep').textContent = state.rep;
-      document.getElementById('uiHeat').textContent = state.heat + '%';
-      document.getElementById('btnLayLow').disabled = state.cash < 250 || state.heat === 0;
-      document.getElementById('garageSlotsBadge').textContent = `Мест в гараже: ${state.garage.length} / ${state.maxSlots}`;
-    }
-
     // ============================================================================
-    // 1. УГОН: ТРЁХЭТАПНЫЙ ВЗЛОМ (СИГНАЛИЗАЦИЯ -> ДВЕРЬ -> ДВИГАТЕЛЬ) + ОБЛАВА
+    // 1. УГОН: ТРЁХЭТАПНЫЙ ВЗЛОМ И ОБЛАВА КОПОВ (10% ШАНС + ВЗЯТКА 50/50)
     // ============================================================================
     let lockpickState = null;
     let pendingCopBustDistrict = null;
@@ -1545,8 +1683,6 @@
       grid.innerHTML = '';
       DISTRICTS.forEach(d => {
         const locked = state.rep < d.reqRep;
-        const maxTier = Math.max(...d.pool.map(id => CAR_CATALOG.find(c => c.id === id).tier));
-        const pinCount = 2 + maxTier;
         const card = document.createElement('div');
         card.className = 'card';
         card.innerHTML = `
@@ -1557,13 +1693,11 @@
             </div>
             <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${d.desc}</p>
             <div class="specs-row" style="margin-top:8px;">
-              <span>Класс авто: до Tier ${maxTier}</span>
+              <span>Этапов: 3</span>
               <span>•</span>
-              <span>Штифтов: до ${pinCount}</span>
+              <span>Пинов замка: ${d.pins}</span>
               <span>•</span>
               <span>Розыск: +${d.heatGain}%</span>
-              <span>•</span>
-              <span style="color:var(--danger);">Облава: 20%</span>
             </div>
           </div>
           <div class="card-actions">
@@ -1590,166 +1724,229 @@
       const dist = DISTRICTS.find(d => d.id === districtId);
       const targetId = dist.pool[Math.floor(Math.random() * dist.pool.length)];
       const targetCar = CAR_CATALOG.find(c => c.id === targetId);
-      const tier = targetCar.tier; // 1..4
+      const tier = targetCar.tier; // 1..4 определяет сложность всех 3 этапов
 
-      // Настройка параметров сложности по Tier машины
-      const pinTotal = 2 + tier; // Tier 1 -> 3 пина, Tier 4 -> 6 пинов
+      const totalTime = Math.max(24, 38 - tier * 3);
+      const pinCount = 2 + tier; // Tier 1: 3 пина, Tier 2: 4, Tier 3: 5, Tier 4: 6
       const pins = [];
-      for (let i = 0; i < pinTotal; i++) {
+      for (let i = 0; i < pinCount; i++) {
         pins.push({
-          pos: 0.15 + Math.random() * 0.4,
-          dir: i % 2 === 0 ? 1 : -1,
-          speed: (0.48 + tier * 0.11) + (i * 0.045), // Сбалансированная плавная скорость
+          pos: Math.random() * 0.8,
+          dir: Math.random() > 0.5 ? 1 : -1,
+          speed: (0.42 + tier * 0.14) * (0.85 + Math.random() * 0.35),
           locked: false
         });
       }
 
-      const codeLen = 2 + tier; // Tier 1 -> 3 цифры, Tier 4 -> 6 цифр
+      const codeLen = 2 + tier; // Tier 1: 3 цифры, Tier 4: 6 цифр
       const targetCode = [];
-      for (let i = 0; i < codeLen; i++) {
-        targetCode.push(Math.floor(Math.random() * 10));
-      }
+      for (let i = 0; i < codeLen; i++) targetCode.push(Math.floor(Math.random() * 10));
 
       lockpickState = {
         active: true,
-        stage: 1, // 1: Сигнализация, 2: Дверной замок, 3: Иммобилайзер и стартер
         district: dist,
         targetCar: targetCar,
         tier: tier,
-        lastTime: performance.now(),
+        stage: 1, // 1 = Сигнализация, 2 = Дверной замок, 3 = Иммобилайзер и запуск
+        timeLeft: totalTime,
+        lastFrameTime: performance.now(),
 
-        // Этап 1: Осциллограф радиочастот
-        s1TimeLeft: Math.max(14, 24 - tier * 2.2),
-        s1TargetFreq: 2.2 + Math.random() * 4.2,
+        // Этап 1: Перехват частоты сигнализации
+        s1TargetFreq: 2.0 + Math.floor(Math.random() * 6) * 0.5,
+        s1TargetHarmonic: tier >= 3 ? (0.4 + Math.random() * 0.4) : 0,
         s1PlayerFreq: 1.5,
-        s1TargetAmp: 24 + tier * 3,
-        s1PlayerAmp: 24 + tier * 3,
         s1Phase: 0,
-        s1HoldTuneDir: 0, // -1 или +1 при удержании кнопки
-        s1Tolerance: Math.max(0.22, 0.42 - tier * 0.045),
+        s1HoldTuneDir: 0,
 
-        // Этап 2: Цилиндровый замок (штифты)
+        // Этап 2: Цилиндровый замок двери
         s2Pins: pins,
-        s2CurrentPin: 0,
-        s2ShearLine: 0.72,
-        s2Tolerance: Math.max(0.085, 0.14 - tier * 0.012),
+        s2CurrentIdx: 0,
+        s2ShearMin: 0.44 - Math.max(0, (tier - 1) * 0.015),
+        s2ShearMax: 0.56 + Math.max(0, (tier - 1) * 0.015),
 
-        // Этап 3: Подбор PIN-кода иммобилайзера + Стартер
+        // Этап 3: Иммобилайзер (код) + Стартер (удержание)
         s3SubPhase: 'code', // 'code' -> 'starter'
-        s3TimeLeft: Math.max(16, 28 - tier * 2.5),
         s3Code: targetCode,
-        s3CodeIndex: 0,
-        s3CurrentDigit: 0,
+        s3CodeIdx: 0,
+        s3RollingDigit: 0,
         s3DigitTimer: 0,
-        s3DigitInterval: Math.max(0.24, 0.44 - tier * 0.045),
-        s3StarterProgress: 0,
-        s3HoldingStarter: false,
-        s3StarterZoneStart: 0.68,
-        s3StarterZoneEnd: Math.max(0.84, 0.92 - tier * 0.02)
+        s3DigitInterval: Math.max(0.18, 0.34 - tier * 0.035),
+        s3StarterCharge: 0,
+        s3HoldingStarter: false
       };
 
       document.getElementById('lpTitle').textContent = `УГОН: ${targetCar.name.toUpperCase()} (TIER ${tier})`;
       document.getElementById('lockpickModal').classList.add('open');
-      setupLockpickStageUI();
       initAudio();
+      setupStageUI(1);
       requestAnimationFrame(loopLockpick);
     };
 
-    function setupLockpickStageUI() {
+    function setupStageUI(stageNum) {
       if (!lockpickState) return;
-      const st = lockpickState.stage;
+      lockpickState.stage = stageNum;
+
+      for (let i = 1; i <= 3; i++) {
+        const pill = document.getElementById('stPill' + i);
+        pill.classList.remove('active', 'done');
+        if (i < stageNum) pill.classList.add('done');
+        if (i === stageNum) pill.classList.add('active');
+      }
+
       const controls = document.getElementById('lpDynamicControls');
       const desc = document.getElementById('lpTargetDesc');
 
-      [1, 2, 3].forEach(n => {
-        const pill = document.getElementById('stPill' + n);
-        pill.classList.remove('active', 'done');
-        if (n < st) pill.classList.add('done');
-        if (n === st) pill.classList.add('active');
-      });
-
-      if (st === 1) {
-        desc.textContent = 'ЭТАП 1/3: Подгони частоту сканера (←/→) под волну сигнализации и зафиксируй [SPACE].';
+      if (stageNum === 1) {
+        desc.textContent = 'ЭТАП 1/3: Подбери частоту граббера под сигнал штатной сигнализации и зафиксируй её.';
         controls.innerHTML = `
-          <button class="btn" id="btnFreqDown">◀ ЧАСТОТА - [A / ←]</button>
-          <button class="btn btn-primary" id="btnLockSignal">ЗАФИКСИРОВАТЬ [SPACE]</button>
-          <button class="btn" id="btnFreqUp">ЧАСТОТА + [D / →] ▶</button>
-          <button class="btn btn-danger" style="flex:0.6;" onclick="abortStealMission()">СВАЛИТЬ</button>
+          <button class="btn" id="btnFreqDown">ЧАСТОТА - [←]</button>
+          <button class="btn btn-primary" id="btnLockFreq">ЗАФИКСИРОВАТЬ [SPACE]</button>
+          <button class="btn" id="btnFreqUp">ЧАСТОТА + [→]</button>
+          <button class="btn btn-danger" style="flex:0.6;" onclick="abortSteal()">СВАЛИТЬ</button>
         `;
-
-        const btnDown = document.getElementById('btnFreqDown');
-        const btnUp = document.getElementById('btnFreqUp');
-        btnDown.addEventListener('pointerdown', () => { if (lockpickState) lockpickState.s1HoldTuneDir = -1; });
-        btnDown.addEventListener('pointerup', () => { if (lockpickState) lockpickState.s1HoldTuneDir = 0; });
-        btnDown.addEventListener('pointerleave', () => { if (lockpickState) lockpickState.s1HoldTuneDir = 0; });
-        btnUp.addEventListener('pointerdown', () => { if (lockpickState) lockpickState.s1HoldTuneDir = 1; });
-        btnUp.addEventListener('pointerup', () => { if (lockpickState) lockpickState.s1HoldTuneDir = 0; });
-        btnUp.addEventListener('pointerleave', () => { if (lockpickState) lockpickState.s1HoldTuneDir = 0; });
-
-        document.getElementById('btnLockSignal').addEventListener('click', handleLockpickAction);
-      } else if (st === 2) {
-        desc.textContent = `ЭТАП 2/3: Останови каждый штифт (${lockpickState.s2Pins.length} шт.) в зелёной зоне линии сдвига [SPACE].`;
+        const bDown = document.getElementById('btnFreqDown');
+        const bUp = document.getElementById('btnFreqUp');
+        bDown.onmousedown = bDown.ontouchstart = (e) => { e.preventDefault(); if (lockpickState) lockpickState.s1HoldTuneDir = -1; };
+        bDown.onmouseup = bDown.ontouchend = bDown.onmouseleave = () => { if (lockpickState) lockpickState.s1HoldTuneDir = 0; };
+        bUp.onmousedown = bUp.ontouchstart = (e) => { e.preventDefault(); if (lockpickState) lockpickState.s1HoldTuneDir = 1; };
+        bUp.onmouseup = bUp.ontouchend = bUp.onmouseleave = () => { if (lockpickState) lockpickState.s1HoldTuneDir = 0; };
+        document.getElementById('btnLockFreq').onclick = () => handleLockpickAction();
+      } else if (stageNum === 2) {
+        desc.textContent = `ЭТАП 2/3: Подними все ${lockpickState.s2Pins.length} штифтов личинки в зелёную линию сдвига.`;
         controls.innerHTML = `
-          <button class="btn btn-primary" style="flex:2;" id="btnSetPin">ЗАФИКСИРОВАТЬ ШТИФТ [SPACE]</button>
-          <button class="btn btn-danger" style="flex:1;" onclick="abortStealMission()">СВАЛИТЬ</button>
+          <button class="btn btn-primary" style="flex:2;" id="btnSetCylinderPin">ПОДНЯТЬ ШТИФТ [SPACE]</button>
+          <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">СВАЛИТЬ</button>
         `;
-        document.getElementById('btnSetPin').addEventListener('click', handleLockpickAction);
-      } else if (st === 3) {
+        document.getElementById('btnSetCylinderPin').onclick = () => handleLockpickAction();
+      } else if (stageNum === 3) {
         if (lockpickState.s3SubPhase === 'code') {
-          desc.textContent = `ЭТАП 3/3: Перехвати ${lockpickState.s3Code.length}-значный код иммобилайзера — жми [SPACE], когда цифра совпадёт!`;
+          desc.textContent = 'ЭТАП 3/3: Подбери PIN-код обхода иммобилайзера, ловя нужные цифры.';
           controls.innerHTML = `
-            <button class="btn btn-primary" style="flex:2;" id="btnHackDigit">ПЕРЕХВАТИТЬ ЦИФРУ [SPACE]</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="abortStealMission()">СВАЛИТЬ</button>
+            <button class="btn btn-primary" style="flex:2;" id="btnHackDigit">ВВЕСТИ ЦИФРУ [SPACE]</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">СВАЛИТЬ</button>
           `;
-          document.getElementById('btnHackDigit').addEventListener('click', handleLockpickAction);
+          document.getElementById('btnHackDigit').onclick = () => handleLockpickAction();
         } else {
-          desc.textContent = 'ЗАЖИГАНИЕ РАЗБЛОКИРОВАНО! Зажми и отпусти СТАРТЕР в зелёной зоне!';
+          desc.textContent = 'ЗАПУСК ДВИГАТЕЛЯ: Зажми кнопку стартера и отпусти ровно в зелёной зоне!';
           controls.innerHTML = `
-            <button class="btn btn-lime" style="flex:2;" id="btnCrankStarter">КРУТИТЬ СТАРТЕР (УДЕРЖИВАЙ [SPACE])</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="abortStealMission()">СВАЛИТЬ</button>
+            <button class="btn btn-lime" style="flex:2;" id="btnHoldStarter">ЗАЖАТЬ СТАРТЕР [SPACE]</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">СВАЛИТЬ</button>
           `;
-          const btnStart = document.getElementById('btnCrankStarter');
-          btnStart.addEventListener('pointerdown', () => { if (lockpickState) lockpickState.s3HoldingStarter = true; });
-          btnStart.addEventListener('pointerup', releaseStarterCrank);
-          btnStart.addEventListener('pointerleave', () => {
-            if (lockpickState && lockpickState.s3HoldingStarter) releaseStarterCrank();
-          });
+          const bStart = document.getElementById('btnHoldStarter');
+          bStart.onmousedown = bStart.ontouchstart = (e) => {
+            e.preventDefault();
+            if (lockpickState) lockpickState.s3HoldingStarter = true;
+          };
+          bStart.onmouseup = bStart.ontouchend = () => {
+            releaseStarterCrank();
+          };
         }
       }
     }
 
-    window.abortStealMission = function() {
+    window.abortSteal = function() {
       if (lockpickState) lockpickState.active = false;
       document.getElementById('lockpickModal').classList.remove('open');
     };
 
-    function failLockpickStage(reasonText) {
-      if (!lockpickState || !lockpickState.active) return;
+    function failStealAlarm(reasonText) {
+      if (!lockpickState) return;
       const dist = lockpickState.district;
       lockpickState.active = false;
       document.getElementById('lockpickModal').classList.remove('open');
 
-      // 20% шанс мгновенной облавы прохожих при провале
       if (Math.random() < WITNESS_SPOTTED_CHANCE) {
         triggerCopBust(dist);
         return;
       }
 
       playTone(130, 'sawtooth', 0.25, 0.15);
+      triggerHaptic('error');
       state.heat = Math.min(100, state.heat + Math.ceil(dist.heatGain * 1.25));
-      toast(`${reasonText} Пришлось уходить от патруля (+розыск).`, 'var(--danger)');
+      toast(reasonText + ' (+розыск полиции).', 'var(--danger)');
       saveGame();
       renderAll();
     }
 
-    function completeFullSteal() {
-      if (!lockpickState) return;
+    function handleLockpickAction() {
+      if (!lockpickState || !lockpickState.active) return;
+
+      if (lockpickState.stage === 1) {
+        const diff = Math.abs(lockpickState.s1PlayerFreq - lockpickState.s1TargetFreq);
+        if (diff <= 0.16) {
+          playTone(680, 'triangle', 0.12);
+          triggerHaptic('medium');
+          lockpickState.timeLeft += 4;
+          setupStageUI(2);
+        } else {
+          playTone(180, 'sawtooth', 0.15);
+          triggerHaptic('warning');
+          lockpickState.timeLeft = Math.max(0.5, lockpickState.timeLeft - 3.0);
+        }
+      } else if (lockpickState.stage === 2) {
+        const curPin = lockpickState.s2Pins[lockpickState.s2CurrentIdx];
+        if (!curPin) return;
+
+        if (curPin.pos >= lockpickState.s2ShearMin && curPin.pos <= lockpickState.s2ShearMax) {
+          curPin.locked = true;
+          lockpickState.s2CurrentIdx++;
+          playTone(620 + lockpickState.s2CurrentIdx * 90, 'square', 0.09);
+          triggerHaptic('medium');
+
+          if (lockpickState.s2CurrentIdx >= lockpickState.s2Pins.length) {
+            lockpickState.timeLeft += 5;
+            setupStageUI(3);
+          }
+        } else {
+          playTone(160, 'sawtooth', 0.18);
+          triggerHaptic('warning');
+          lockpickState.timeLeft = Math.max(0.5, lockpickState.timeLeft - 2.5);
+          if (lockpickState.tier >= 3 && lockpickState.s2CurrentIdx > 0) {
+            lockpickState.s2CurrentIdx--;
+            lockpickState.s2Pins[lockpickState.s2CurrentIdx].locked = false;
+          }
+        }
+      } else if (lockpickState.stage === 3 && lockpickState.s3SubPhase === 'code') {
+        const targetDigit = lockpickState.s3Code[lockpickState.s3CodeIdx];
+        if (lockpickState.s3RollingDigit === targetDigit) {
+          lockpickState.s3CodeIdx++;
+          playTone(760, 'triangle', 0.09);
+          triggerHaptic('medium');
+          if (lockpickState.s3CodeIdx >= lockpickState.s3Code.length) {
+            lockpickState.s3SubPhase = 'starter';
+            lockpickState.s3StarterCharge = 0;
+            setupStageUI(3);
+          }
+        } else {
+          playTone(165, 'sawtooth', 0.16);
+          triggerHaptic('warning');
+          lockpickState.timeLeft = Math.max(0.5, lockpickState.timeLeft - 2.5);
+        }
+      }
+    }
+
+    function releaseStarterCrank() {
+      if (!lockpickState || !lockpickState.active) return;
+      if (lockpickState.stage !== 3 || lockpickState.s3SubPhase !== 'starter' || !lockpickState.s3HoldingStarter) return;
+
+      lockpickState.s3HoldingStarter = false;
+      const charge = lockpickState.s3StarterCharge;
+      if (charge >= 0.72 && charge <= 0.90) {
+        completeStealSuccess();
+      } else {
+        playTone(150, 'sawtooth', 0.2);
+        triggerHaptic('warning');
+        lockpickState.s3StarterCharge = 0;
+        lockpickState.timeLeft = Math.max(0.5, lockpickState.timeLeft - 3.0);
+      }
+    }
+
+    function completeStealSuccess() {
       const dist = lockpickState.district;
       const targetCar = lockpickState.targetCar;
       lockpickState.active = false;
       document.getElementById('lockpickModal').classList.remove('open');
 
-      // 20% ШАНС ЧТО ТЕБЯ СПАЛЯТ ЛЮДИ И ВЫЗОВУТ КОПОВ НА ВЫЕЗДЕ
       if (Math.random() < WITNESS_SPOTTED_CHANCE) {
         triggerCopBust(dist);
         return;
@@ -1760,95 +1957,24 @@
       state.heat = Math.min(100, state.heat + dist.heatGain);
       state.rep += 10 * targetCar.tier;
       playTone(880, 'triangle', 0.22);
+      triggerHaptic('success');
       toast(`Мотор завёлся! Угнана ${stolen.name}. Зайди в «Гараж», чтобы перебить VIN или разобрать.`, 'var(--lime)');
       saveGame();
       renderAll();
     }
 
-    function handleLockpickAction() {
-      if (!lockpickState || !lockpickState.active) return;
-
-      // ЭТАП 1: ФИКСАЦИЯ РАДИОЧАСТОТЫ СИГНАЛИЗАЦИИ
-      if (lockpickState.stage === 1) {
-        const diff = Math.abs(lockpickState.s1PlayerFreq - lockpickState.s1TargetFreq);
-        if (diff <= lockpickState.s1Tolerance) {
-          playTone(720, 'triangle', 0.14);
-          toast('Сигнализация бесшумно отключена! Переходим к дверному замку.', 'var(--lime)');
-          lockpickState.stage = 2;
-          setupLockpickStageUI();
-        } else {
-          // Штраф ко времени за неверный захват частоты
-          lockpickState.s1TimeLeft = Math.max(0, lockpickState.s1TimeLeft - 3.0);
-          playTone(160, 'sawtooth', 0.14);
-          toast('Помехи на частоте! -3.0 сек таймера.', 'var(--danger)');
-        }
-        return;
-      }
-
-      // ЭТАП 2: ФИКСАЦИЯ ШТИФТА ДВЕРНОГО ЗАМКА
-      if (lockpickState.stage === 2) {
-        const idx = lockpickState.s2CurrentPin;
-        const pin = lockpickState.s2Pins[idx];
-        const distToShear = Math.abs(pin.pos - lockpickState.s2ShearLine);
-
-        if (distToShear <= lockpickState.s2Tolerance) {
-          pin.locked = true;
-          pin.pos = lockpickState.s2ShearLine;
-          lockpickState.s2CurrentPin++;
-          playTone(580 + lockpickState.s2CurrentPin * 95, 'square', 0.1);
-
-          if (lockpickState.s2CurrentPin >= lockpickState.s2Pins.length) {
-            toast('Щелчок! Дверь открыта. Взламываем иммобилайзер!', 'var(--lime)');
-            lockpickState.stage = 3;
-            setupLockpickStageUI();
-          }
-        } else {
-          playTone(150, 'sawtooth', 0.16);
-          // На Tier 2+ при промахе срывается предыдущий штифт
-          if (lockpickState.tier >= 2 && idx > 0) {
-            lockpickState.s2CurrentPin--;
-            lockpickState.s2Pins[lockpickState.s2CurrentPin].locked = false;
-            toast('Отмычка сорвалась! Предыдущий штифт упал обратно.', 'var(--danger)');
-          } else {
-            toast('Штифт не попал в линию сдвига!', 'var(--danger)');
-          }
-        }
-        return;
-      }
-
-      // ЭТАП 3 (ПОДЭТАП A): ПЕРЕХВАТ ЦИФРЫ ИММОБИЛАЙЗЕРА
-      if (lockpickState.stage === 3 && lockpickState.s3SubPhase === 'code') {
-        const expected = lockpickState.s3Code[lockpickState.s3CodeIndex];
-        if (lockpickState.s3CurrentDigit === expected) {
-          lockpickState.s3CodeIndex++;
-          playTone(680 + lockpickState.s3CodeIndex * 80, 'triangle', 0.1);
-          if (lockpickState.s3CodeIndex >= lockpickState.s3Code.length) {
-            lockpickState.s3SubPhase = 'starter';
-            setupLockpickStageUI();
-          }
-        } else {
-          lockpickState.s3TimeLeft = Math.max(0, lockpickState.s3TimeLeft - 2.5);
-          playTone(140, 'sawtooth', 0.15);
-          toast('Неверная цифра кода! -2.5 сек до блокировки ЭБУ.', 'var(--danger)');
-        }
-      }
-    }
-
-    function releaseStarterCrank() {
-      if (!lockpickState || !lockpickState.active || lockpickState.stage !== 3 || lockpickState.s3SubPhase !== 'starter') return;
-      lockpickState.s3HoldingStarter = false;
-      const p = lockpickState.s3StarterProgress;
-      if (p >= lockpickState.s3StarterZoneStart && p <= lockpickState.s3StarterZoneEnd) {
-        completeFullSteal();
-      } else {
-        failLockpickStage(p < lockpickState.s3StarterZoneStart ? 'Недокрутил стартер — мотор заглох!' : 'Перекрутил стартер — сгорел предохранитель!');
-      }
-    }
-
     function loopLockpick(now) {
       if (!lockpickState || !lockpickState.active) return;
-      const dt = Math.min(0.05, (now - lockpickState.lastTime) / 1000);
-      lockpickState.lastTime = now;
+      const dt = Math.min(0.05, (now - lockpickState.lastFrameTime) / 1000);
+      lockpickState.lastFrameTime = now;
+
+      lockpickState.timeLeft -= dt;
+      document.getElementById('lpTimerBadge').textContent = `ВРЕМЯ: ${Math.max(0, lockpickState.timeLeft).toFixed(1)}с`;
+
+      if (lockpickState.timeLeft <= 0) {
+        failStealAlarm('Время вышло — сработала спутниковая охрана!');
+        return;
+      }
 
       const canvas = document.getElementById('lockpickCanvas');
       const ctx = canvas.getContext('2d');
@@ -1858,211 +1984,153 @@
       ctx.fillStyle = '#111317';
       ctx.fillRect(0, 0, W, H);
 
-      // Сетка осциллографа/верстака
-      ctx.strokeStyle = '#1A1E26';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-      const timerBadge = document.getElementById('lpTimerBadge');
-
-      // ------------------------------------------------------------------------
-      // ОТРИСОВКА И ЛОГИКА ЭТАПА 1: СИГНАЛИЗАЦИЯ (ОСЦИЛЛОГРАФ)
-      // ------------------------------------------------------------------------
       if (lockpickState.stage === 1) {
-        lockpickState.s1TimeLeft -= dt;
-        timerBadge.textContent = `ВРЕМЯ: ${Math.max(0, lockpickState.s1TimeLeft).toFixed(1)}с`;
-        if (lockpickState.s1TimeLeft <= 0) {
-          failLockpickStage('Время вышло — сработала спутниковая сигнализация!');
-          return;
-        }
-
         if (lockpickState.s1HoldTuneDir !== 0) {
-          lockpickState.s1PlayerFreq = Math.max(1.0, Math.min(7.5, lockpickState.s1PlayerFreq + lockpickState.s1HoldTuneDir * 1.65 * dt));
+          lockpickState.s1PlayerFreq = Math.max(1.0, Math.min(5.5, lockpickState.s1PlayerFreq + lockpickState.s1HoldTuneDir * dt * 1.45));
         }
         lockpickState.s1Phase += dt * 4.5;
 
         const diff = Math.abs(lockpickState.s1PlayerFreq - lockpickState.s1TargetFreq);
-        const synced = diff <= lockpickState.s1Tolerance;
+        const synced = diff <= 0.16;
 
-        // Волна сигнализации автомобиля
+        ctx.strokeStyle = '#1E2229';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
         ctx.strokeStyle = synced ? '#A3E635' : '#EF4444';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        for (let x = 20; x < W - 20; x += 3) {
-          const normX = (x - 20) / (W - 40);
-          const y = H / 2 + Math.sin(normX * Math.PI * 2 * lockpickState.s1TargetFreq + lockpickState.s1Phase) * lockpickState.s1TargetAmp;
-          if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        for (let x = 16; x < W - 16; x += 4) {
+          const t = x / W;
+          const y = H / 2 + Math.sin(t * Math.PI * 2 * lockpickState.s1TargetFreq + lockpickState.s1Phase) * 44;
+          if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
-        // Волна граббера игрока
         ctx.strokeStyle = synced ? '#A3E635' : '#FF5E1A';
         ctx.lineWidth = 2;
-        ctx.setLineDash([6, 4]);
         ctx.beginPath();
-        for (let x = 20; x < W - 20; x += 3) {
-          const normX = (x - 20) / (W - 40);
-          const y = H / 2 + Math.sin(normX * Math.PI * 2 * lockpickState.s1PlayerFreq + lockpickState.s1Phase) * lockpickState.s1PlayerAmp;
-          if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        for (let x = 16; x < W - 16; x += 4) {
+          const t = x / W;
+          const y = H / 2 + Math.sin(t * Math.PI * 2 * lockpickState.s1PlayerFreq + lockpickState.s1Phase) * 44;
+          if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
-        ctx.setLineDash([]);
 
+        ctx.fillStyle = '#F3F4F6';
+        ctx.font = '12px monospace';
+        ctx.fillText(`ЧАСТОТА СКАНЕРА: ${lockpickState.s1PlayerFreq.toFixed(2)} МГц`, 16, 22);
         ctx.fillStyle = synced ? '#A3E635' : '#9CA3AF';
-        ctx.font = 'bold 12px monospace';
-        ctx.fillText(`КАНАЛ АВТО: ${lockpickState.s1TargetFreq.toFixed(2)} MHz  |  СКАНЕР: ${lockpickState.s1PlayerFreq.toFixed(2)} MHz`, 20, 24);
-        ctx.fillText(synced ? '>>> СИГНАЛ СИНХРОНИЗИРОВАН! ЖМИ ЗАФИКСИРОВАТЬ <<<' : 'СОВМЕСТИ ВОЛНЫ С ПОМОЩЬЮ КНОПОК ЧАСТОТЫ', 20, H - 14);
-      }
+        ctx.fillText(synced ? 'СИГНАЛ СИНХРОНИЗИРОВАН — ЖМИ ЗАФИКСИРОВАТЬ!' : 'ПОДГОНИ ВОЛНУ СТРЕЛКАМИ / КНОПКАМИ', 16, H - 14);
 
-      // ------------------------------------------------------------------------
-      // ОТРИСОВКА И ЛОГИКА ЭТАПА 2: ДВЕРНОЙ ЗАМОК (ШТИФТЫ)
-      // ------------------------------------------------------------------------
-      else if (lockpickState.stage === 2) {
-        timerBadge.textContent = `ШТИФТЫ: ${lockpickState.s2CurrentPin}/${lockpickState.s2Pins.length}`;
-
+      } else if (lockpickState.stage === 2) {
         const pins = lockpickState.s2Pins;
         const count = pins.length;
-        const padX = 48;
-        const slotW = (W - padX * 2) / count;
-        const topY = 34;
-        const botY = H - 30;
-        const trackH = botY - topY;
-        const shearY = botY - lockpickState.s2ShearLine * trackH;
+        const slotW = (W - 60) / count;
+        const cylTop = 38, cylH = 136;
 
-        // Линия сдвига (Shear Line)
-        ctx.fillStyle = 'rgba(163, 230, 53, 0.16)';
-        const tolPx = lockpickState.s2Tolerance * trackH;
-        ctx.fillRect(padX - 10, shearY - tolPx, W - padX * 2 + 20, tolPx * 2);
+        ctx.fillStyle = '#181B20';
+        ctx.fillRect(24, cylTop, W - 48, cylH);
+        ctx.strokeStyle = '#434B5C';
+        ctx.strokeRect(24, cylTop, W - 48, cylH);
 
+        const sy1 = cylTop + cylH * (1 - lockpickState.s2ShearMax);
+        const sy2 = cylTop + cylH * (1 - lockpickState.s2ShearMin);
+        ctx.fillStyle = 'rgba(163, 230, 53, 0.22)';
+        ctx.fillRect(24, sy1, W - 48, sy2 - sy1);
         ctx.strokeStyle = '#A3E635';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(padX - 10, shearY);
-        ctx.lineTo(W - padX + 10, shearY);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(24, (sy1 + sy2) / 2); ctx.lineTo(W - 24, (sy1 + sy2) / 2); ctx.stroke();
 
-        pins.forEach((pin, i) => {
-          if (!pin.locked && i === lockpickState.s2CurrentPin) {
-            pin.pos += pin.dir * pin.speed * dt;
-            if (pin.pos >= 0.94) { pin.pos = 0.94; pin.dir = -1; }
-            if (pin.pos <= 0.08) { pin.pos = 0.08; pin.dir = 1; }
+        pins.forEach((p, idx) => {
+          if (!p.locked && idx === lockpickState.s2CurrentIdx) {
+            p.pos += p.dir * p.speed * dt;
+            if (p.pos >= 0.94) { p.pos = 0.94; p.dir = -1; }
+            if (p.pos <= 0.06) { p.pos = 0.06; p.dir = 1; }
           }
 
-          const cx = padX + slotW * i + slotW / 2;
-          const pinW = Math.min(34, slotW - 14);
-          const pinTopY = botY - pin.pos * trackH;
+          const px = 30 + idx * slotW + slotW * 0.2;
+          const pw = slotW * 0.6;
+          const pinH = 26;
+          const py = cylTop + cylH * (1 - p.pos) - pinH / 2;
 
-          // Шахта штифта
-          ctx.fillStyle = '#181B20';
-          ctx.fillRect(cx - pinW / 2, topY, pinW, trackH);
-          ctx.strokeStyle = i === lockpickState.s2CurrentPin ? '#FF5E1A' : '#2D333F';
-          ctx.strokeRect(cx - pinW / 2, topY, pinW, trackH);
-
-          // Пружина сверху
-          ctx.strokeStyle = '#6B7280';
-          ctx.beginPath();
-          ctx.moveTo(cx, topY);
-          ctx.lineTo(cx, pinTopY);
-          ctx.stroke();
-
-          // Латунный штифт
-          ctx.fillStyle = pin.locked ? '#A3E635' : (i === lockpickState.s2CurrentPin ? '#FF5E1A' : '#9CA3AF');
-          ctx.fillRect(cx - pinW / 2 + 2, pinTopY, pinW - 4, botY - pinTopY);
+          ctx.fillStyle = p.locked ? '#A3E635' : (idx === lockpickState.s2CurrentIdx ? '#FF5E1A' : '#4B5563');
+          ctx.fillRect(px, py, pw, pinH);
+          ctx.strokeStyle = '#0B0D10';
+          ctx.strokeRect(px, py, pw, pinH);
         });
 
         ctx.fillStyle = '#9CA3AF';
-        ctx.font = 'bold 12px monospace';
-        ctx.fillText('ОСТАНОВИ АКТИВНЫЙ ШТИФТ НА ЗЕЛЁНОЙ ЛИНИИ СДВИГА', 20, 20);
-      }
+        ctx.font = '12px monospace';
+        ctx.fillText(`ШТИФТОВ ВЫСТАВЛЕНО: ${lockpickState.s2CurrentIdx} / ${count}`, 24, 24);
 
-      // ------------------------------------------------------------------------
-      // ОТРИСОВКА И ЛОГИКА ЭТАПА 3: ИММОБИЛАЙЗЕР И ЗАПУСК СТАРТЕРА
-      // ------------------------------------------------------------------------
-      else if (lockpickState.stage === 3) {
-        lockpickState.s3TimeLeft -= dt;
-        timerBadge.textContent = `ЭБУ: ${Math.max(0, lockpickState.s3TimeLeft).toFixed(1)}с`;
-        if (lockpickState.s3TimeLeft <= 0) {
-          failLockpickStage('Иммобилайзер заблокировал двигатель по таймеру!');
-          return;
-        }
-
+      } else if (lockpickState.stage === 3) {
         if (lockpickState.s3SubPhase === 'code') {
           lockpickState.s3DigitTimer += dt;
           if (lockpickState.s3DigitTimer >= lockpickState.s3DigitInterval) {
             lockpickState.s3DigitTimer = 0;
-            lockpickState.s3CurrentDigit = (lockpickState.s3CurrentDigit + 1) % 10;
+            lockpickState.s3RollingDigit = (lockpickState.s3RollingDigit + 1) % 10;
           }
 
           const code = lockpickState.s3Code;
-          const boxW = 48;
-          const gap = 10;
-          const totalW = code.length * boxW + (code.length - 1) * gap;
-          const startX = (W - totalW) / 2;
+          const boxW = 46, gap = 10;
+          const startX = (W - (code.length * boxW + (code.length - 1) * gap)) / 2;
 
           ctx.fillStyle = '#9CA3AF';
-          ctx.font = 'bold 12px monospace';
-          ctx.fillText('ЦЕЛЕВОЙ PIN-КОД ИММОБИЛАЙЗЕРА:', startX, 38);
+          ctx.font = '12px monospace';
+          ctx.fillText('КОД ИММОБИЛАЙЗЕРА — ЛОВИ СОВПАДЕНИЕ ЦИФР:', 24, 28);
 
           code.forEach((digit, idx) => {
             const bx = startX + idx * (boxW + gap);
-            const isDone = idx < lockpickState.s3CodeIndex;
-            const isCurr = idx === lockpickState.s3CodeIndex;
+            const isDone = idx < lockpickState.s3CodeIdx;
+            const isCurr = idx === lockpickState.s3CodeIdx;
 
-            ctx.fillStyle = isDone ? '#192218' : (isCurr ? '#231C19' : '#181B20');
-            ctx.fillRect(bx, 50, boxW, 54);
+            ctx.fillStyle = isDone ? '#192218' : '#1E2229';
             ctx.strokeStyle = isDone ? '#A3E635' : (isCurr ? '#FF5E1A' : '#434B5C');
             ctx.lineWidth = 2;
-            ctx.strokeRect(bx, 50, boxW, 54);
+            ctx.fillRect(bx, 54, boxW, 56);
+            ctx.strokeRect(bx, 54, boxW, 56);
 
             ctx.fillStyle = isDone ? '#A3E635' : '#F3F4F6';
             ctx.font = 'bold 24px monospace';
-            ctx.fillText(String(digit), bx + 16, 85);
+            ctx.fillText(String(digit), bx + 15, 90);
+
+            if (isCurr) {
+              const match = lockpickState.s3RollingDigit === digit;
+              ctx.fillStyle = match ? '#A3E635' : '#FF5E1A';
+              ctx.fillRect(bx, 122, boxW, 44);
+              ctx.fillStyle = '#111317';
+              ctx.fillText(String(lockpickState.s3RollingDigit), bx + 15, 152);
+            }
           });
-
-          // Текущая бегущая цифра сканера снизу
-          const match = lockpickState.s3CurrentDigit === code[lockpickState.s3CodeIndex];
-          ctx.fillStyle = '#181B20';
-          ctx.fillRect(W / 2 - 44, 122, 88, 62);
-          ctx.strokeStyle = match ? '#A3E635' : '#FF5E1A';
-          ctx.lineWidth = 2.5;
-          ctx.strokeRect(W / 2 - 44, 122, 88, 62);
-
-          ctx.fillStyle = match ? '#A3E635' : '#FF5E1A';
-          ctx.font = 'bold 34px monospace';
-          ctx.fillText(String(lockpickState.s3CurrentDigit), W / 2 - 11, 164);
         } else {
-          // Подэтап запуска стартера
           if (lockpickState.s3HoldingStarter) {
-            lockpickState.s3StarterProgress += (0.52 + lockpickState.tier * 0.08) * dt;
-            if (lockpickState.s3StarterProgress >= 1.0) {
-              failLockpickStage('Перекрутил стартер — сработала отсечка!');
-              return;
+            lockpickState.s3StarterCharge = Math.min(1.0, lockpickState.s3StarterCharge + dt * 0.85);
+            if (lockpickState.s3StarterCharge >= 1.0) {
+              lockpickState.s3HoldingStarter = false;
+              lockpickState.s3StarterCharge = 0;
+              playTone(140, 'sawtooth', 0.2);
+              lockpickState.timeLeft = Math.max(0.5, lockpickState.timeLeft - 3.0);
             }
           }
 
-          const bx = 36, by = 86, bw = W - 72, bh = 38;
-          ctx.fillStyle = '#181B20';
+          const bx = 32, by = 82, bw = W - 64, bh = 38;
+          ctx.fillStyle = '#1E2229';
           ctx.fillRect(bx, by, bw, bh);
           ctx.strokeStyle = '#434B5C';
-          ctx.lineWidth = 2;
           ctx.strokeRect(bx, by, bw, bh);
 
-          // Зелёная зона зажигания
-          const zx = bx + lockpickState.s3StarterZoneStart * bw;
-          const zw = (lockpickState.s3StarterZoneEnd - lockpickState.s3StarterZoneStart) * bw;
-          ctx.fillStyle = 'rgba(163, 230, 53, 0.3)';
-          ctx.fillRect(zx, by, zw, bh);
+          ctx.fillStyle = 'rgba(163, 230, 53, 0.28)';
+          ctx.fillRect(bx + bw * 0.72, by, bw * 0.18, bh);
           ctx.strokeStyle = '#A3E635';
-          ctx.strokeRect(zx, by, zw, bh);
+          ctx.strokeRect(bx + bw * 0.72, by, bw * 0.18, bh);
 
-          // Заполнение стартера
           ctx.fillStyle = '#FF5E1A';
-          ctx.fillRect(bx + 2, by + 2, Math.max(0, lockpickState.s3StarterProgress * (bw - 4)), bh - 4);
+          ctx.fillRect(bx, by, bw * lockpickState.s3StarterCharge, bh);
 
           ctx.fillStyle = '#F3F4F6';
-          ctx.font = 'bold 12px monospace';
-          ctx.fillText('ЗАЖМИ [SPACE] И ОТПУСТИ В ЗЕЛЁНОЙ ЗОНЕ ЗАЖИГАНИЯ!', bx, 64);
+          ctx.font = '12px monospace';
+          ctx.fillText('ЗАЖМИ СТАРТЕР И ОТПУСТИ В ЗЕЛЁНОЙ ЗОНЕ ЗАЖИГАНИЯ', bx, 54);
         }
       }
 
@@ -2093,7 +2161,6 @@
       state.cash -= bribeCost;
       document.getElementById('copBustModal').classList.remove('open');
 
-      // Шанс 50 на 50 что коп возьмёт взятку
       if (Math.random() < COP_BRIBE_SUCCESS_CHANCE) {
         pendingCopBustDistrict = null;
         playTone(620, 'triangle', 0.16);
@@ -2532,232 +2599,15 @@
           raceState.pSpeed += 7.5;
           raceState.flameTimer = 0.4;
           playBackfire();
+          triggerHaptic('medium');
           document.getElementById('raceStatusHint').textContent = `PERFECT SHIFT! Передача ${raceState.pGear} (+ускорение)`;
         } else {
           playTone(320, 'triangle', 0.08);
+          triggerHaptic('light');
           document.getElementById('raceStatusHint').textContent = `Передача ${raceState.pGear}`;
         }
       }
     }
-
-    function activateNitro() {
-      if (!raceState.running || raceState.phase !== 'racing') return;
-      if (raceState.pNitro > 10) {
-        raceState.nitroActive = true;
-        playTone(760, 'sawtooth', 0.25, 0.1);
-      }
-    }
-
-    document.getElementById('btnShiftUp').addEventListener('click', shiftGearUp);
-    document.getElementById('btnNitro').addEventListener('click', activateNitro);
-
-    window.addEventListener('keydown', e => {
-      if (isPlayerJailed()) return;
-
-      if (lockpickState && lockpickState.active) {
-        if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
-          if (lockpickState.stage === 1) lockpickState.s1HoldTuneDir = -1;
-        } else if (e.code === 'ArrowRight' || e.code === 'KeyD') {
-          if (lockpickState.stage === 1) lockpickState.s1HoldTuneDir = 1;
-        } else if (e.code === 'Space') {
-          e.preventDefault();
-          if (lockpickState.stage === 3 && lockpickState.s3SubPhase === 'starter') {
-            lockpickState.s3HoldingStarter = true;
-          } else if (!e.repeat) {
-            handleLockpickAction();
-          }
-        }
-        return;
-      }
-
-      if (e.code === 'Space' && raceState.running) {
-        e.preventDefault();
-        shiftGearUp();
-      } else if (e.code === 'KeyN' && raceState.running) {
-        activateNitro();
-      }
-    });
-
-    window.addEventListener('keyup', e => {
-      if (!lockpickState || !lockpickState.active) return;
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA' || e.code === 'ArrowRight' || e.code === 'KeyD') {
-        lockpickState.s1HoldTuneDir = 0;
-      } else if (e.code === 'Space' && lockpickState.stage === 3 && lockpickState.s3SubPhase === 'starter') {
-        releaseStarterCrank();
-      }
-    });
-
-    function loopRace(now) {
-      if (!raceState.running) return;
-      const dt = Math.min(0.05, (now - raceState.lastTime) / 1000);
-      raceState.lastTime = now;
-
-      const cnv = document.getElementById('raceCanvas');
-      const ctx = cnv.getContext('2d');
-
-      if (raceState.phase === 'countdown') {
-        raceState.countdownTimer += dt;
-        const step = Math.min(3, Math.floor(raceState.countdownTimer / 0.85));
-        if (step !== raceState.lightStep) {
-          raceState.lightStep = step;
-          playTone(step === 3 ? 880 : 440, 'square', 0.12);
-        }
-        if (raceState.countdownTimer >= 3.0) {
-          raceState.phase = 'racing';
-          raceState.pGear = 1;
-          raceState.pSpeed = 10;
-          document.getElementById('btnNitro').disabled = false;
-          document.getElementById('raceStatusHint').textContent = 'СТАРТ! Переключай передачи в зелёной зоне!';
-        }
-      }
-
-      if (raceState.phase === 'racing') {
-        const playerPI = calcCarPI(raceState.playerCar);
-        const rivalPI = raceState.rival.pi;
-
-        const rMaxSpeed = 52 + rivalPI * 0.14;
-        const rAccel = 16 + rivalPI * 0.045;
-        raceState.rSpeed = Math.min(rMaxSpeed, raceState.rSpeed + rAccel * dt);
-        raceState.rDist += raceState.rSpeed * dt;
-        raceState.rWheelRot += raceState.rSpeed * dt * 0.45;
-
-        const gearCaps = [0, 26, 42, 58, 74, 92, 115];
-        const pMaxOverall = 54 + playerPI * 0.145;
-        const currentGearCap = Math.min(pMaxOverall, gearCaps[raceState.pGear] * (0.75 + playerPI / 500));
-
-        let accel = (17 + playerPI * 0.048) * (1 - (raceState.pGear - 1) * 0.08);
-        if (raceState.nitroActive && raceState.pNitro > 0) {
-          const nitroPower = 1.38 + raceState.playerCar.upgrades.nitro * 0.06;
-          accel *= nitroPower;
-          raceState.pNitro = Math.max(0, raceState.pNitro - 32 * dt);
-          raceState.flameTimer = 0.15;
-          if (raceState.pNitro <= 0) raceState.nitroActive = false;
-        }
-
-        if (raceState.pSpeed < currentGearCap) {
-          raceState.pSpeed += accel * dt;
-        } else {
-          raceState.pSpeed = Math.max(currentGearCap, raceState.pSpeed - 6 * dt);
-        }
-
-        raceState.pRpm = Math.min(1.0, (raceState.pSpeed / Math.max(1, currentGearCap)) * 0.94);
-        raceState.pDist += raceState.pSpeed * dt;
-        raceState.pWheelRot += raceState.pSpeed * dt * 0.45;
-
-        if (raceState.flameTimer > 0) raceState.flameTimer -= dt;
-        if (raceState.smokeTimer > 0) raceState.smokeTimer -= dt;
-
-        if (raceState.pDist >= raceState.distanceTotal || raceState.rDist >= raceState.distanceTotal) {
-          finishRace(raceState.pDist >= raceState.rDist);
-        }
-      }
-
-      document.getElementById('raceGearText').textContent = `ПЕРЕДАЧА: ${raceState.pGear === 0 ? 'N' : raceState.pGear}`;
-      document.getElementById('raceSpeedText').textContent = `${Math.round(raceState.pSpeed * 3.2)} КМ/Ч`;
-      document.getElementById('raceNitroText').textContent = `N2O: ${Math.round(raceState.pNitro)}%`;
-      document.getElementById('rpmFill').style.width = `${Math.round(raceState.pRpm * 100)}%`;
-
-      drawRaceWorld(ctx, cnv.width, cnv.height, raceState.pDist, raceState.lightStep, raceState.phase === 'countdown');
-
-      const basePlayerX = 210;
-      const diffMeters = raceState.rDist - raceState.pDist;
-      const rivalScreenX = basePlayerX + diffMeters * 14;
-
-      drawSideProfileCar(ctx, raceState.rivalCarObj, rivalScreenX, cnv.height - 68, 1.18, {
-        wheelRot: raceState.rWheelRot
-      });
-
-      drawSideProfileCar(ctx, raceState.playerCar, basePlayerX, cnv.height - 28, 1.38, {
-        wheelRot: raceState.pWheelRot,
-        showFlame: raceState.flameTimer > 0,
-        showSmoke: raceState.smokeTimer > 0
-      });
-
-      drawDistanceBar(ctx, cnv.width, raceState.pDist / raceState.distanceTotal, raceState.rDist / raceState.distanceTotal);
-
-      if (raceState.running) requestAnimationFrame(loopRace);
-    }
-
-    function drawRaceWorld(ctx, W, H, distMeters, lightStep = 0, showLights = false) {
-      ctx.fillStyle = '#0D0F12';
-      ctx.fillRect(0, 0, W, H);
-
-      const scrollSlow = (distMeters * 4) % 480;
-      ctx.fillStyle = '#141820';
-      for (let i = -1; i < 4; i++) {
-        const bx = i * 480 - scrollSlow;
-        ctx.fillRect(bx + 20, 45, 90, 145);
-        ctx.fillRect(bx + 130, 75, 110, 115);
-        ctx.fillRect(bx + 265, 30, 80, 160);
-        ctx.fillRect(bx + 365, 65, 95, 125);
-
-        ctx.fillStyle = '#252B36';
-        ctx.fillRect(bx + 35, 65, 14, 8);
-        ctx.fillRect(bx + 65, 95, 14, 8);
-        ctx.fillRect(bx + 280, 55, 14, 8);
-        ctx.fillStyle = '#141820';
-      }
-
-      const scrollFast = (distMeters * 22) % 240;
-      ctx.fillStyle = '#1D222B';
-      ctx.fillRect(0, H - 96, W, 12);
-
-      for (let i = -1; i < 6; i++) {
-        const px = i * 240 - scrollFast;
-        ctx.fillStyle = '#2D333F';
-        ctx.fillRect(px, H - 175, 4, 85);
-        ctx.fillStyle = '#FACC15';
-        ctx.fillRect(px - 4, H - 177, 14, 4);
-      }
-
-      ctx.fillStyle = '#181B20';
-      ctx.fillRect(0, H - 84, W, 84);
-
-      ctx.fillStyle = '#434B5C';
-      for (let i = -1; i < 12; i++) {
-        const rx = i * 110 - ((distMeters * 28) % 110);
-        ctx.fillRect(rx, H - 48, 52, 3);
-      }
-
-      const finishScreenX = 210 + (402 - distMeters) * 14;
-      if (finishScreenX < W + 60) {
-        ctx.fillStyle = '#F3F4F6';
-        ctx.fillRect(finishScreenX, H - 84, 8, 84);
-        ctx.fillStyle = '#FF5E1A';
-        ctx.fillRect(finishScreenX + 8, H - 84, 8, 84);
-      }
-
-      if (showLights) {
-        ctx.fillStyle = '#111317';
-        ctx.strokeStyle = '#434B5C';
-        ctx.lineWidth = 2;
-        ctx.fillRect(60, 44, 34, 96);
-        ctx.strokeRect(60, 44, 34, 96);
-
-        const colors = ['#EF4444', '#FACC15', '#A3E635'];
-        for (let i = 0; i < 3; i++) {
-          ctx.fillStyle = (lightStep >= i + 1) ? colors[i] : '#232832';
-          ctx.beginPath();
-          ctx.arc(77, 64 + i * 28, 9, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    }
-
-    function drawDistanceBar(ctx, W, pProg, rProg) {
-      const bx = 24, by = 14, bw = W - 48, bh = 8;
-      ctx.fillStyle = '#1E2229';
-      ctx.fillRect(bx, by, bw, bh);
-
-      const rx = bx + Math.min(1, rProg) * bw;
-      ctx.fillStyle = '#EF4444';
-      ctx.fillRect(rx - 4, by - 3, 8, bh + 6);
-
-      const px = bx + Math.min(1, pProg) * bw;
-      ctx.fillStyle = '#A3E635';
-      ctx.fillRect(px - 4, by - 3, 8, bh + 6);
-    }
-
     function finishRace(playerWon) {
       raceState.running = false;
       raceState.phase = 'finished';
@@ -2769,10 +2619,12 @@
         state.rep += raceState.rival.rep;
         state.heat = Math.min(100, state.heat + 6);
         playTone(780, 'triangle', 0.25);
+        triggerHaptic('success');
         toast(`ПОБЕДА! Выигрыш $${raceState.rival.prize.toLocaleString()} и +${raceState.rival.rep} REP.`, 'var(--lime)');
         document.getElementById('raceStatusHint').textContent = `ФИНИШ! Ты обошёл ${raceState.rival.name}!`;
       } else {
         playTone(150, 'sawtooth', 0.3);
+        triggerHaptic('error');
         toast(`ПОРАЖЕНИЕ! ${raceState.rival.name} оказался быстрее. Прокачай тачку в Тюнинге.`, 'var(--danger)');
         document.getElementById('raceStatusHint').textContent = `ФИНИШ! Соперник пришёл первым.`;
       }
