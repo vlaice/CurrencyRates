@@ -3,28 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>UNDERGROUND: CHOP & DRIFT</title>
+  <title>VICE UNDERGROUND: CHOP &amp; DRIFT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #111317;
-      --bg-panel: #181B20;
-      --bg-card: #1E2229;
-      --bg-input: #14171C;
-      --border: #2D333F;
-      --border-strong: #434B5C;
-      --text-main: #F3F4F6;
-      --text-muted: #9CA3AF;
-      --text-dim: #6B7280;
-      --accent: #FF5E1A;
-      --accent-hover: #E04E10;
-      --lime: #A3E635;
-      --cyan: #38BDF8;
-      --gold: #FACC15;
-      --danger: #EF4444;
-      --purple: #C084FC;
-      --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      /* GTA 6 / LEONIDA SUNSET PALETTE */
+      --bg-deep: #0B0614;
+      --bg-panel: #150C24;
+      --bg-card: #1F1235;
+      --bg-card-alt: #281744;
+      --border: #3B2363;
+      --border-glow: #FF2E93;
+      --text-main: #FFF5FA;
+      --text-muted: #C4B1D9;
+      --text-dim: #876FA3;
+
+      --vice-pink: #FF2E93;
+      --vice-pink-dark: #C9186E;
+      --vice-cyan: #00F0FF;
+      --vice-sunset: #FF8A00;
+      --vice-gold: #FFD13B;
+      --vice-lime: #39FF88;
+      --vice-danger: #FF3B5C;
+
+      --font-display: 'Bebas Neue', 'Impact', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -36,152 +46,217 @@
     }
 
     body {
-      background-color: var(--bg-main);
+      background-color: #07030D;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(255, 46, 147, 0.25), transparent 55%),
+        radial-gradient(circle at 85% 95%, rgba(0, 240, 255, 0.16), transparent 50%);
       color: var(--text-main);
       font-family: var(--font-sans);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
+      justify-content: center;
       overflow-x: hidden;
     }
 
-    /* TOP BAR */
-    header {
-      background-color: var(--bg-panel);
-      border-bottom: 2px solid var(--border);
-      padding: 10px 16px;
+    /* MOBILE APP SHELL */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    }
+
+    /* TOP BAR (VICE CITY HEADER) */
+    header {
+      background: linear-gradient(180deg, #1E0F36 0%, #120822 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
       position: sticky;
       top: 0;
       z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .brand-tag {
-      background-color: var(--accent);
-      color: #111317;
-      font-family: var(--font-mono);
-      font-weight: 900;
-      font-size: 11px;
-      padding: 3px 6px;
-      letter-spacing: 0.08em;
-    }
-
-    .brand-title {
-      font-family: var(--font-mono);
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-    }
-
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
     }
 
-    .stat-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
+    .brand-tag {
+      background: linear-gradient(135deg, var(--vice-pink), var(--vice-sunset));
+      color: #0B0614;
       font-family: var(--font-mono);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-weight: 800;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
     }
 
-    .stat-label {
-      color: var(--text-muted);
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      background: linear-gradient(90deg, #FFFFFF 0%, #FFB8DC 60%, var(--vice-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .rank-pill {
+      font-family: var(--font-mono);
       font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: var(--vice-cyan);
       text-transform: uppercase;
     }
 
-    .stat-val {
-      font-weight: 700;
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
     }
 
-    .c-cash { color: var(--lime); }
-    .c-parts { color: var(--cyan); }
-    .c-rep { color: var(--accent); }
-    .c-heat { color: var(--danger); }
-    .c-tokens { color: var(--gold); }
+    .stat-box {
+      background-color: rgba(31, 18, 53, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
 
-    .btn-laylow {
-      background-color: var(--bg-card);
-      border: 1px solid var(--danger);
-      color: var(--danger);
+    .stat-label {
+      color: var(--text-dim);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-val {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
-      padding: 5px 8px;
-      cursor: pointer;
+      font-weight: 800;
+      margin-top: 1px;
     }
-    .btn-laylow:hover:not(:disabled) {
-      background-color: var(--danger);
-      color: #111317;
+
+    .c-cash { color: var(--vice-lime); }
+    .c-parts { color: var(--vice-cyan); }
+    .c-tokens { color: var(--vice-gold); }
+    .c-rep { color: var(--vice-pink); }
+    .c-heat { color: var(--vice-danger); }
+
+    .wanted-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 59, 92, 0.08);
+      border: 1px solid rgba(255, 59, 92, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .wanted-stars {
+      color: var(--vice-gold);
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .btn-laylow {
+      background: rgba(255, 59, 92, 0.18);
+      border: 1px solid var(--vice-danger);
+      color: #FFD6DE;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
     }
     .btn-laylow:disabled {
       opacity: 0.35;
       cursor: not-allowed;
     }
 
-    /* NAVIGATION */
-    nav {
-      background-color: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      overflow-x: auto;
-      padding: 0 12px;
-      gap: 4px;
+    /* BOTTOM TAB BAR (MOBILE NAVIGATION) */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(18, 9, 34, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 60;
     }
 
     .nav-btn {
       background: transparent;
       border: none;
-      border-bottom: 3px solid transparent;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 12px 14px;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
       cursor: pointer;
-      white-space: nowrap;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      transition: color 0.15s, transform 0.1s;
     }
 
-    .nav-btn:hover {
-      color: var(--text-main);
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
     }
 
     .nav-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+      color: var(--vice-pink);
     }
 
     .nav-btn.bm-tab.active {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
+      color: var(--vice-gold);
     }
 
-    /* MAIN CONTAINER */
+    /* MAIN CONTENT */
     main {
       flex: 1;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
     }
 
     .tab-pane {
@@ -193,44 +268,46 @@
 
     .section-head {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .section-title {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #FFFFFF;
     }
 
     .section-sub {
       font-size: 12px;
       color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
     }
 
     /* BUTTONS */
     .btn {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border);
       color: var(--text-main);
       font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 700;
-      padding: 8px 12px;
+      font-weight: 800;
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
       cursor: pointer;
       text-transform: uppercase;
-      transition: background-color 0.1s, border-color 0.1s;
+      letter-spacing: 0.03em;
+      transition: transform 0.08s, opacity 0.15s;
     }
 
-    .btn:hover:not(:disabled) {
-      border-color: var(--text-main);
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     .btn:disabled {
@@ -239,109 +316,106 @@
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #111317;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background: linear-gradient(135deg, var(--vice-pink) 0%, var(--vice-sunset) 100%);
+      border: none;
+      color: #0B0614;
+      box-shadow: 0 4px 16px rgba(255, 46, 147, 0.35);
     }
 
     .btn-lime {
-      background-color: var(--lime);
-      border-color: var(--lime);
-      color: #111317;
+      background: linear-gradient(135deg, #39FF88 0%, #00D2FF 100%);
+      border: none;
+      color: #0B0614;
     }
 
     .btn-gold {
-      background-color: var(--gold);
-      border-color: var(--gold);
-      color: #111317;
+      background: linear-gradient(135deg, #FFD13B 0%, #FF8A00 100%);
+      border: none;
+      color: #0B0614;
+      box-shadow: 0 4px 14px rgba(255, 209, 59, 0.25);
     }
 
     .btn-danger {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-    .btn-danger:hover:not(:disabled) {
-      background-color: var(--danger);
-      color: #111317;
+      background: rgba(255, 59, 92, 0.14);
+      border: 1px solid var(--vice-danger);
+      color: #FF8DA1;
     }
 
-    /* GRID & CARDS */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 12px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    /* STACK & CARDS */
+    .stack-list {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
     .card {
-      background-color: var(--bg-card);
+      background: linear-gradient(160deg, var(--bg-card) 0%, #160C27 100%);
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       padding: 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 10px;
     }
 
     .card.selected {
-      border: 2px solid var(--accent);
+      border: 1.5px solid var(--vice-cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.16);
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
     }
 
     .card-title {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 15px;
+      color: #FFFFFF;
     }
 
     .badge {
       font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border: 1px solid var(--border-strong);
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
       background-color: var(--bg-panel);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .badge-hot {
-      border-color: var(--danger);
-      color: var(--danger);
+      border-color: var(--vice-danger);
+      color: var(--vice-danger);
+      background: rgba(255, 59, 92, 0.12);
     }
     .badge-clean {
-      border-color: var(--lime);
-      color: var(--lime);
+      border-color: var(--vice-lime);
+      color: var(--vice-lime);
+      background: rgba(57, 255, 136, 0.1);
     }
     .badge-pi {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--vice-pink);
+      color: var(--vice-pink);
+      background: rgba(255, 46, 147, 0.12);
     }
     .badge-gold {
-      border-color: var(--gold);
-      color: var(--gold);
+      border-color: var(--vice-gold);
+      color: var(--vice-gold);
+      background: rgba(255, 209, 59, 0.12);
     }
 
     .car-preview-wrap {
-      background-color: var(--bg-main);
+      background: radial-gradient(circle at 50% 85%, rgba(255, 46, 147, 0.18), #0C0616 75%);
       border: 1px solid var(--border);
-      height: 110px;
+      border-radius: var(--radius-md);
+      height: 112px;
       width: 100%;
-      position: relative;
       overflow: hidden;
     }
 
@@ -363,51 +437,67 @@
     .card-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
+      gap: 8px;
     }
 
     .card-actions .btn {
       flex: 1;
       font-size: 11px;
-      padding: 7px 8px;
+      min-height: 38px;
+      padding: 8px;
     }
 
-    /* MODALS (LOCKPICK, COP BUST, JAIL LOCKOUT) */
+    /* CONTRACT BANNER */
+    .contract-box {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12) 0%, rgba(255, 46, 147, 0.12) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* MODALS */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background-color: rgba(10, 12, 15, 0.92);
+      background-color: rgba(7, 3, 13, 0.92);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-overlay.open {
       display: flex;
     }
 
     .modal-box {
-      background-color: var(--bg-panel);
-      border: 2px solid var(--border-strong);
-      max-width: 520px;
+      background: linear-gradient(180deg, #1F1235 0%, #120922 100%);
+      border: 1.5px solid var(--vice-pink);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
       width: 100%;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      box-shadow: 0 12px 40px rgba(255, 46, 147, 0.25);
     }
 
     .modal-box.danger-border {
-      border-color: var(--danger);
+      border-color: var(--vice-danger);
     }
 
     #lockpickCanvas {
       width: 100%;
-      height: 210px;
-      background-color: var(--bg-main);
+      height: 195px;
+      background-color: #0B0614;
       border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       display: block;
     }
 
@@ -418,27 +508,28 @@
     }
 
     .stage-pill {
-      background-color: var(--bg-card);
+      background-color: rgba(11, 6, 20, 0.7);
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      border-radius: 8px;
+      padding: 6px 4px;
       font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 9px;
+      font-weight: 800;
       color: var(--text-dim);
       text-align: center;
       text-transform: uppercase;
     }
 
     .stage-pill.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background-color: #231C19;
+      border-color: var(--vice-pink);
+      color: var(--vice-pink);
+      background: rgba(255, 46, 147, 0.14);
     }
 
     .stage-pill.done {
-      border-color: var(--lime);
-      color: var(--lime);
-      background-color: #192218;
+      border-color: var(--vice-lime);
+      color: var(--vice-lime);
+      background: rgba(57, 255, 136, 0.12);
     }
 
     .lp-controls-row {
@@ -449,7 +540,7 @@
 
     .lp-controls-row .btn {
       flex: 1;
-      padding: 11px 10px;
+      min-height: 46px;
       font-size: 12px;
     }
 
@@ -457,13 +548,13 @@
     .jail-overlay {
       position: fixed;
       inset: 0;
-      background-color: #0B0D10;
+      background-color: #07030D;
       z-index: 999;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       text-align: center;
     }
     .jail-overlay.open {
@@ -471,44 +562,37 @@
     }
 
     .jail-bars {
-      border: 2px solid var(--danger);
-      background-color: var(--bg-panel);
-      max-width: 520px;
+      border: 1.5px solid var(--vice-danger);
+      background: linear-gradient(180deg, #1E0D24 0%, #0D0614 100%);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
       width: 100%;
-      padding: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .jail-timer-box {
-      background-color: var(--bg-main);
-      border: 1px solid var(--border-strong);
-      padding: 16px;
+      background-color: #090410;
+      border: 1px solid var(--vice-danger);
+      border-radius: var(--radius-md);
+      padding: 14px;
       font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--danger);
-      letter-spacing: 0.06em;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--vice-danger);
+      letter-spacing: 0.05em;
     }
 
-    /* TUNING & COSMETICS */
-    .tuning-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 16px;
-    }
-    @media (max-width: 768px) {
-      .tuning-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* TUNING */
     .showcase-canvas-box {
-      background-color: var(--bg-main);
+      background: radial-gradient(circle at 50% 80%, rgba(0, 240, 255, 0.18), #0B0614 75%);
       border: 1px solid var(--border);
-      height: 180px;
+      border-radius: var(--radius-md);
+      height: 165px;
       width: 100%;
+      overflow: hidden;
     }
     .showcase-canvas-box canvas {
       width: 100%;
@@ -520,86 +604,83 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .swatch {
-      width: 28px;
-      height: 28px;
-      border: 2px solid var(--border-strong);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
       cursor: pointer;
     }
     .swatch.active {
       border-color: #FFFFFF;
-      outline: 2px solid var(--accent);
+      box-shadow: 0 0 10px var(--vice-pink);
     }
 
     .upgrade-row {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      padding: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .pips {
       display: flex;
       gap: 4px;
-      margin-top: 5px;
+      margin-top: 6px;
     }
     .pip {
       width: 18px;
       height: 6px;
-      background-color: var(--bg-main);
-      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background-color: #0B0614;
+      border: 1px solid var(--border);
     }
     .pip.filled {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(90deg, var(--vice-pink), var(--vice-cyan));
+      border-color: transparent;
     }
 
-    /* RACE ARENA */
+    /* RACE ARENA (MOBILE) */
     .race-arena {
-      background-color: var(--bg-panel);
-      border: 2px solid var(--border-strong);
-      padding: 12px;
-      margin-bottom: 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      margin-bottom: 14px;
     }
 
     #raceCanvas {
       width: 100%;
-      height: 280px;
-      background-color: #0D0F12;
+      height: 220px;
+      background-color: #0B0614;
       border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       display: block;
     }
 
-    .race-hud {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    @media (max-width: 680px) {
-      .race-hud {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .rpm-panel {
-      background-color: var(--bg-card);
+      background-color: rgba(11, 6, 20, 0.7);
       border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       padding: 10px;
+      margin-top: 10px;
     }
 
     .rpm-bar-outer {
-      height: 22px;
-      background-color: var(--bg-main);
-      border: 1px solid var(--border-strong);
+      height: 20px;
+      background-color: #07030D;
+      border: 1px solid var(--border);
+      border-radius: 999px;
       position: relative;
+      overflow: hidden;
       margin: 8px 0;
     }
 
@@ -609,9 +690,9 @@
       bottom: 0;
       left: 76%;
       width: 12%;
-      background-color: rgba(163, 230, 53, 0.25);
-      border-left: 2px solid var(--lime);
-      border-right: 2px solid var(--lime);
+      background-color: rgba(57, 255, 136, 0.28);
+      border-left: 2px solid var(--vice-lime);
+      border-right: 2px solid var(--vice-lime);
     }
 
     .rpm-redline {
@@ -620,239 +701,258 @@
       bottom: 0;
       left: 88%;
       right: 0;
-      background-color: rgba(239, 68, 68, 0.22);
+      background-color: rgba(255, 59, 92, 0.25);
     }
 
     .rpm-fill {
       height: 100%;
       width: 0%;
-      background-color: var(--accent);
+      background: linear-gradient(90deg, var(--vice-cyan), var(--vice-pink));
     }
 
     .race-controls {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
       gap: 8px;
+      margin-top: 10px;
     }
 
     .race-controls .btn {
-      flex: 1;
-      padding: 14px 10px;
+      min-height: 52px;
       font-size: 13px;
     }
 
     /* BLACK MARKET */
     .bm-banner {
-      background-color: var(--bg-card);
-      border: 1px solid var(--gold);
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(255, 209, 59, 0.14) 0%, rgba(255, 46, 147, 0.14) 100%);
+      border: 1px solid var(--vice-gold);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .token-packs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
-    /* CONTRACT BANNER */
-    .contract-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--cyan);
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    .token-packs .btn {
+      padding: 8px 4px;
+      font-size: 11px;
     }
 
     /* TOAST LOG */
     #toastBox {
       position: fixed;
-      bottom: 16px;
-      right: 16px;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 200;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-width: 340px;
+      width: 92%;
+      max-width: 440px;
       pointer-events: none;
     }
 
     .toast {
-      background-color: var(--bg-panel);
-      border-left: 4px solid var(--accent);
-      border-top: 1px solid var(--border-strong);
-      border-right: 1px solid var(--border-strong);
-      border-bottom: 1px solid var(--border-strong);
+      background: rgba(21, 12, 36, 0.96);
+      border-left: 4px solid var(--vice-pink);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-md);
       padding: 10px 12px;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
+      font-weight: 600;
       font-size: 12px;
       color: var(--text-main);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand">
-      <span class="brand-tag">NIGHT OPS</span>
-      <span class="brand-title">UNDERGROUND: CHOP &amp; DRIFT</span>
-      <span class="badge badge-pi" id="uiRankBadge">НОВИЧОК</span>
-    </div>
-    <div class="stats-bar">
-      <div class="stat-box"><span class="stat-label">Кэш</span><span class="stat-val c-cash" id="uiCash">$0</span></div>
-      <div class="stat-box"><span class="stat-label">Детали</span><span class="stat-val c-parts" id="uiParts">0</span></div>
-      <div class="stat-box"><span class="stat-label">Жетоны</span><span class="stat-val c-tokens" id="uiTokens">0 SC</span></div>
-      <div class="stat-box"><span class="stat-label">Реп</span><span class="stat-val c-rep" id="uiRep">0</span></div>
-      <div class="stat-box"><span class="stat-label">Розыск</span><span class="stat-val c-heat" id="uiHeat">0%</span></div>
-      <button class="btn-laylow" id="btnLayLow" title="Сбросить розыск полиции за $250">ЗАЛЕЧЬ ($250)</button>
-    </div>
-  </header>
-
-  <nav>
-    <button class="nav-btn active" data-tab="steal">1. Угон</button>
-    <button class="nav-btn" data-tab="garage">2. Гараж &amp; Разбор</button>
-    <button class="nav-btn" data-tab="tuning">3. Тюнинг</button>
-    <button class="nav-btn" data-tab="race">4. Уличные гонки</button>
-    <button class="nav-btn bm-tab" data-tab="blackmarket">5. Чёрный рынок</button>
-  </nav>
-
-  <main>
-    <!-- TAB 1: STEAL -->
-    <section id="tab-steal" class="tab-pane active">
-      <div class="section-head">
-        <div>
-          <div class="section-title">Ночные рейды — Выбор района</div>
-          <div class="section-sub">Выйди на дело, взломай иммобилайзер и загони тачку в отстойник. Осторожно: есть 10% шанс, что тебя заметят прохожие!</div>
+  <div class="app-shell">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-tag">VICE CITY</span>
+          <span class="brand-title">CHOP &amp; DRIFT</span>
         </div>
-        <div class="badge" id="garageSlotsBadge">Мест в гараже: 1 / 5</div>
+        <span class="rank-pill" id="uiRankBadge">ШЕСТЁРКА</span>
       </div>
 
-      <!-- СПЕЦЗАКАЗ СИНДИКАТА -->
-      <div class="contract-box" id="contractBanner">
-        <div>
-          <div style="font-family:var(--font-mono); font-size:11px; color:var(--cyan); font-weight:800;">СРОЧНЫЙ ЗАКАЗ ПЕРЕКУПА (БОНУС x2.2 К ЦЕНЕ)</div>
-          <div style="font-family:var(--font-mono); font-size:14px; font-weight:800; margin-top:2px;" id="contractTargetName">Ищем: ...</div>
-          <div style="font-size:11px; color:var(--text-muted);" id="contractTargetHint">Угони нужную модель, перебей VIN и сдай по контракту.</div>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button class="btn btn-lime" id="btnDeliverContract" disabled onclick="deliverContractCar()">СДАТЬ ПО ЗАКАЗУ</button>
-          <button class="btn" style="font-size:11px;" onclick="rerollContract()">СМЕНИТЬ ($150)</button>
-        </div>
+      <div class="stats-grid">
+        <div class="stat-box"><span class="stat-label">Кэш</span><span class="stat-val c-cash" id="uiCash">$0</span></div>
+        <div class="stat-box"><span class="stat-label">Детали</span><span class="stat-val c-parts" id="uiParts">0</span></div>
+        <div class="stat-box"><span class="stat-label">Жетоны</span><span class="stat-val c-tokens" id="uiTokens">0 SC</span></div>
+        <div class="stat-box"><span class="stat-label">Реп</span><span class="stat-val c-rep" id="uiRep">0</span></div>
+        <div class="stat-box"><span class="stat-label">Розыск</span><span class="stat-val c-heat" id="uiHeat">0%</span></div>
       </div>
 
-      <div class="grid-2" id="districtsGrid"></div>
-    </section>
-
-    <!-- TAB 2: GARAGE -->
-    <section id="tab-garage" class="tab-pane">
-      <div class="section-head">
-        <div>
-          <div class="section-title">Твой отстойник и Бокс разборки</div>
-          <div class="section-sub">Угнанные тачки имеют статус «В РОЗЫСКЕ» — на них нельзя гоняться, пока не перебьёшь VIN и не перекрасишь.</div>
-        </div>
+      <div class="wanted-bar">
+        <span>УРОВЕНЬ РОЗЫСКА: <span class="wanted-stars" id="uiWantedStars">☆☆☆☆☆</span></span>
+        <button class="btn-laylow" id="btnLayLow">СБРОСИТЬ ($250)</button>
       </div>
-      <div class="grid-2" id="garageGrid"></div>
-    </section>
+    </header>
 
-    <!-- TAB 3: TUNING -->
-    <section id="tab-tuning" class="tab-pane">
-      <div class="section-head">
-        <div>
-          <div class="section-title">Подпольное тюнинг-ателье</div>
-          <div class="section-sub">Прокачка железа и установка визуального стайлинга для активной машины.</div>
+    <main>
+      <!-- TAB 1: STEAL -->
+      <section id="tab-steal" class="tab-pane active">
+        <div class="section-head">
+          <div>
+            <div class="section-title">НОЧНЫЕ РЕЙДЫ</div>
+            <div class="section-sub">Взломай защиту в 3 этапа. Осторожно: 10% шанс свидетелей!</div>
+          </div>
+          <div class="badge" id="garageSlotsBadge">Гараж: 1/5</div>
         </div>
-      </div>
-      <div id="tuningContainer"></div>
-    </section>
 
-    <!-- TAB 4: RACE -->
-    <section id="tab-race" class="tab-pane">
-      <div class="section-head">
-        <div>
-          <div class="section-title">Нелегальный Драг-спринт (1/4 мили)</div>
-          <div class="section-sub">Лови зелёный свет на старте (Launch Control) и переключай передачи в зелёной зоне тахометра.</div>
+        <div class="contract-box" id="contractBanner">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:10px; color:var(--vice-cyan); font-weight:800;">ЗАКАЗ ПЕРЕКУПА • БОНУС x2.2</div>
+            <div style="font-size:14px; font-weight:800; margin-top:2px;" id="contractTargetName">Ищем: ...</div>
+            <div style="font-size:11px; color:var(--text-muted);" id="contractTargetHint">Угони нужную тачку, перебей VIN и сдай по контракту.</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-lime" style="flex:2; min-height:38px;" id="btnDeliverContract" disabled onclick="deliverContractCar()">СДАТЬ ПО ЗАКАЗУ</button>
+            <button class="btn" style="flex:1; min-height:38px; font-size:11px;" onclick="rerollContract()">СМЕНИТЬ ($150)</button>
+          </div>
         </div>
-        <div class="badge badge-pi" id="activeRaceCarBadge">Болид: —</div>
-      </div>
 
-      <div class="race-arena">
-        <canvas id="raceCanvas" width="960" height="280"></canvas>
-        <div class="race-hud">
+        <div class="stack-list" id="districtsGrid"></div>
+      </section>
+
+      <!-- TAB 2: GARAGE -->
+      <section id="tab-garage" class="tab-pane">
+        <div class="section-head">
+          <div>
+            <div class="section-title">ОТСТОЙНИК И РАЗБОР</div>
+            <div class="section-sub">Перебей VIN на угнанной тачке, чтобы гоняться или выгодно сбыть.</div>
+          </div>
+        </div>
+        <div class="stack-list" id="garageGrid"></div>
+      </section>
+
+      <!-- TAB 3: TUNING -->
+      <section id="tab-tuning" class="tab-pane">
+        <div class="section-head">
+          <div>
+            <div class="section-title">ТЮНИНГ-АТЕЛЬЕ</div>
+            <div class="section-sub">Прокачка железа и неоновый стайлинг активного болида.</div>
+          </div>
+        </div>
+        <div id="tuningContainer"></div>
+      </section>
+
+      <!-- TAB 4: RACE -->
+      <section id="tab-race" class="tab-pane">
+        <div class="section-head">
+          <div>
+            <div class="section-title">УЛИЧНЫЙ ДРАГ (1/4 МИЛИ)</div>
+            <div class="section-sub">Лови зелёный свет на старте и переключайся в зелёной зоне.</div>
+          </div>
+          <div class="badge badge-pi" id="activeRaceCarBadge">Болид: —</div>
+        </div>
+
+        <div class="race-arena">
+          <canvas id="raceCanvas" width="640" height="220"></canvas>
           <div class="rpm-panel">
-            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:12px;">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; font-weight:700;">
               <span id="raceGearText">ПЕРЕДАЧА: N</span>
               <span id="raceSpeedText">0 КМ/Ч</span>
-              <span id="raceNitroText" style="color:var(--cyan);">N2O: 100%</span>
+              <span id="raceNitroText" style="color:var(--vice-cyan);">N2O: 100%</span>
             </div>
             <div class="rpm-bar-outer">
               <div class="rpm-sweetspot"></div>
               <div class="rpm-redline"></div>
               <div class="rpm-fill" id="rpmFill"></div>
             </div>
-            <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);" id="raceStatusHint">
+            <div style="font-size:11px; color:var(--text-muted);" id="raceStatusHint">
               Выбери соперника ниже, чтобы выйти на старт.
             </div>
           </div>
           <div class="race-controls">
-            <button class="btn btn-primary" id="btnShiftUp" disabled>ПЕРЕДАЧА + [SPACE]</button>
-            <button class="btn" id="btnNitro" style="border-color:var(--cyan); color:var(--cyan);" disabled>НИТРО [N]</button>
+            <button class="btn btn-primary" id="btnShiftUp" disabled>ПЕРЕДАЧА +</button>
+            <button class="btn" id="btnNitro" style="border-color:var(--vice-cyan); color:var(--vice-cyan);" disabled>НИТРО</button>
           </div>
         </div>
-      </div>
 
-      <div class="section-title" style="font-size:14px; margin-bottom:10px;">Доступные соперники</div>
-      <div class="grid-3" id="rivalsGrid"></div>
-    </section>
+        <div class="section-title" style="font-size:19px; margin-bottom:10px;">СОПЕРНИКИ ВАЙС-СИТИ</div>
+        <div class="stack-list" id="rivalsGrid"></div>
+      </section>
 
-    <!-- TAB 5: BLACK MARKET -->
-    <section id="tab-blackmarket" class="tab-pane">
-      <div class="section-head">
-        <div>
-          <div class="section-title" style="color:var(--gold);">Чёрный рынок — Визуальный стайлинг</div>
-          <div class="section-sub">Эксклюзивный обвес, неон, винилы, цветной выхлоп и расширение ангара. Без дисбаланса в гонках.</div>
+      <!-- TAB 5: BLACK MARKET -->
+      <section id="tab-blackmarket" class="tab-pane">
+        <div class="section-head">
+          <div>
+            <div class="section-title" style="color:var(--vice-gold);">ЧЁРНЫЙ РЫНОК</div>
+            <div class="section-sub">Неон, ливреи, диски и цветной выхлоп. Честный стайлинг без Pay-to-Win.</div>
+          </div>
         </div>
-      </div>
 
-      <div class="bm-banner">
-        <div>
-          <div style="font-family:var(--font-mono); font-weight:800; font-size:13px; color:var(--gold);">ЖЕТОНЫ СИНДИКАТА (SC)</div>
-          <div style="font-size:12px; color:var(--text-muted);">Донат-валюта для визуального тюнинга. (Демо-пополнение подключено — замени обработчик на Telegram Stars / ЮKassa).</div>
+        <div class="bm-banner">
+          <div>
+            <div style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:var(--vice-gold);">ЖЕТОНЫ СИНДИКАТА (SC)</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Пополни баланс для покупки уникального обвеса или выхода по УДО.</div>
+          </div>
+          <div class="token-packs">
+            <button class="btn btn-gold" onclick="buyTokenPack(100, '99 ₽')">+100 SC<br>99 ₽</button>
+            <button class="btn btn-gold" onclick="buyTokenPack(350, '299 ₽')">+350 SC<br>299 ₽</button>
+            <button class="btn btn-gold" onclick="buyTokenPack(1000, '699 ₽')">+1000 SC<br>699 ₽</button>
+          </div>
         </div>
-        <div class="token-packs">
-          <button class="btn btn-gold" onclick="buyTokenPack(100, '99 ₽')">+100 SC (99 ₽)</button>
-          <button class="btn btn-gold" onclick="buyTokenPack(350, '299 ₽')">+350 SC (299 ₽)</button>
-          <button class="btn btn-gold" onclick="buyTokenPack(1000, '699 ₽')">+1000 SC (699 ₽)</button>
-        </div>
-      </div>
 
-      <div class="grid-3" id="blackMarketGrid"></div>
-    </section>
-  </main>
+        <div class="stack-list" id="blackMarketGrid"></div>
+      </section>
+    </main>
+
+    <!-- MOBILE BOTTOM TAB BAR -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="steal">
+        <svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        <span>Угон</span>
+      </button>
+      <button class="nav-btn" data-tab="garage">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Гараж</span>
+      </button>
+      <button class="nav-btn" data-tab="tuning">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Тюнинг</span>
+      </button>
+      <button class="nav-btn" data-tab="race">
+        <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        <span>Гонки</span>
+      </button>
+      <button class="nav-btn bm-tab" data-tab="blackmarket">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Рынок</span>
+      </button>
+    </nav>
+  </div>
 
   <!-- LOCKPICK MODAL (3-STAGE HEIST SYSTEM) -->
   <div class="modal-overlay" id="lockpickModal">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <span style="font-family:var(--font-mono); font-weight:800; font-size:14px;" id="lpTitle">УГОН АВТОМОБИЛЯ</span>
+        <span style="font-family:var(--font-display); font-size:20px; letter-spacing:0.04em;" id="lpTitle">УГОН АВТОМОБИЛЯ</span>
         <span class="badge badge-hot" id="lpTimerBadge">ВРЕМЯ: 25.0с</span>
       </div>
 
       <div class="stage-pills">
-        <div class="stage-pill active" id="stPill1">1. Сигнализация</div>
-        <div class="stage-pill" id="stPill2">2. Дверной замок</div>
-        <div class="stage-pill" id="stPill3">3. Иммобилайзер</div>
+        <div class="stage-pill active" id="stPill1">1. Сигналка</div>
+        <div class="stage-pill" id="stPill2">2. Замок</div>
+        <div class="stage-pill" id="stPill3">3. Зажигание</div>
       </div>
 
       <div style="font-size:12px; color:var(--text-muted);" id="lpTargetDesc">Цель: ...</div>
-      <canvas id="lockpickCanvas" width="480" height="210"></canvas>
+      <canvas id="lockpickCanvas" width="440" height="195"></canvas>
 
       <div class="lp-controls-row" id="lpDynamicControls"></div>
     </div>
@@ -862,20 +962,20 @@
   <div class="modal-overlay" id="copBustModal">
     <div class="modal-box danger-border">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-family:var(--font-mono); font-weight:900; font-size:15px; color:var(--danger);">ОБЛАВА! ТЕБЯ СПАЛИЛИ ПРОХОЖИЕ</span>
-        <span class="badge badge-hot">КОД 10-31</span>
+        <span style="font-family:var(--font-display); font-size:22px; color:var(--vice-danger);">ОБЛАВА КОПОВ!</span>
+        <span class="badge badge-hot">5 ЗВЁЗД</span>
       </div>
       <p style="font-size:13px; color:var(--text-main); line-height:1.45;">
-        Случайный свидетель увидел взлом и вызвал патруль! Копы перекрыли выезд со двора.
+        Прохожие заметили взлом и вызвали патруль Леониды! Выезд перекрыт мигалками.
       </p>
-      <div style="background-color:var(--bg-main); border:1px solid var(--border-strong); padding:10px; font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">
-        <div>• Сумма взятки экипажу: <strong style="color:var(--lime);" id="bribeCostText">$500</strong></div>
-        <div>• Шанс что коп возьмёт деньги: <strong style="color:var(--gold);">50% на 50%</strong></div>
-        <div>• При отказе или провале: <strong style="color:var(--danger);">СРОК 5 ЛЕТ (= 5 РЕАЛЬНЫХ ДНЕЙ БЛОКИРОВКИ)</strong></div>
+      <div style="background-color:#0B0614; border:1px solid var(--border); border-radius:10px; padding:10px; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); display:flex; flex-direction:column; gap:4px;">
+        <div>• Взятка экипажу: <strong style="color:var(--vice-lime);" id="bribeCostText">$500</strong></div>
+        <div>• Шанс договориться: <strong style="color:var(--vice-gold);">50% на 50%</strong></div>
+        <div>• При провале: <strong style="color:var(--vice-danger);">ТЮРЬМА 5 ЛЕТ (= 5 РЕАЛЬНЫХ ДНЕЙ)</strong></div>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
-        <button class="btn btn-gold" id="btnAttemptBribe">ПОПЫТАТЬСЯ ДАТЬ ВЗЯТКУ (50/50)</button>
-        <button class="btn btn-danger" id="btnSurrenderCops">СДАТЬСЯ БЕЗ ДЕНЕГ (В ТЮРЬМУ НА 5 ДНЕЙ)</button>
+        <button class="btn btn-gold" id="btnAttemptBribe">ДАТЬ ВЗЯТКУ (50/50)</button>
+        <button class="btn btn-danger" id="btnSurrenderCops">СДАТЬСЯ КОПАМ (5 ДНЕЙ)</button>
       </div>
     </div>
   </div>
@@ -884,28 +984,28 @@
   <div class="jail-overlay" id="jailOverlay">
     <div class="jail-bars">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="badge badge-hot">ИСПРАВИТЕЛЬНАЯ КОЛОНИЯ №4</span>
-        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">СТ. 166 УК — УГОН АВТО</span>
+        <span class="badge badge-hot">ТЮРЬМА ЛЕОНИДЫ</span>
+        <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">УГОН АВТО</span>
       </div>
-      <div style="font-family:var(--font-mono); font-size:20px; font-weight:900; color:var(--text-main);">
-        ТЫ ОСУЖДЁН НА 5 ЛЕТ
+      <div style="font-family:var(--font-display); font-size:28px; color:#FFFFFF; letter-spacing:0.04em;">
+        СРОК: 5 ЛЕТ ЗА РЕШЁТКОЙ
       </div>
-      <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
-        Копы не взяли взятку и оформили тебя с поличным. Вся криминальная активность заморожена до окончания срока (1 год = 1 реальный день).
+      <p style="font-size:12px; color:var(--text-muted); line-height:1.45;">
+        Копы не взяли взятку и оформили тебя с поличным. Игра заблокирована до окончания срока (1 год = 1 реальный день).
       </p>
       <div>
-        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-bottom:6px;">ОСТАЛОСЬ ДО ОСВОБОЖДЕНИЯ:</div>
+        <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-bottom:6px;">ДО ОСВОБОЖДЕНИЯ ОСТАЛОСЬ:</div>
         <div class="jail-timer-box" id="jailCountdownText">04д 23ч 59м 59с</div>
       </div>
-      <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:8px;">
+      <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
         <div style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);">
-          СВЯЗИ СИНДИКАТА (УДО ЗА ЖЕТОНЫ): <span style="color:var(--gold);" id="jailTokensInfo">0 SC</span>
+          ВАШИ ЖЕТОНЫ: <span style="color:var(--vice-gold);" id="jailTokensInfo">0 SC</span>
         </div>
         <button class="btn btn-gold" id="btnBailoutTokens" onclick="bailoutWithTokens()">
-          ВЫЙТИ ПО УДО ЧЕРЕЗ СВЯЗИ (250 SC)
+          ВЫЙТИ ПО УДО (250 SC)
         </button>
         <button class="btn" style="font-size:11px;" onclick="buyTokenPack(350, '299 ₽')">
-          ПОПОЛНИТЬ +350 SC (299 ₽) ДЛЯ УДО
+          ПОПОЛНИТЬ +350 SC (299 ₽)
         </button>
       </div>
     </div>
@@ -920,7 +1020,7 @@
      * ============================================================================
      */
     const CUSTOM_SPRITE_CONFIG = {
-      // Пример подключения твоей картинки:
+      // Пример:
       // civic_eg6: {
       //   bodySprite: 'assets/civic_eg6.png',
       //   wheelSprite: 'assets/wheel_te37.png',
@@ -943,15 +1043,15 @@
     }
 
     // ============================================================================
-    // ИНИЦИАЛИЗАЦИЯ TELEGRAM MINI APP SDK + ВИБРООТКЛИК
+    // TELEGRAM MINI APP SDK + HAPTIC FEEDBACK
     // ============================================================================
     const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
     if (tgApp) {
       try {
         tgApp.ready();
         tgApp.expand();
-        tgApp.setHeaderColor('#181B20');
-        tgApp.setBackgroundColor('#111317');
+        tgApp.setHeaderColor('#150C24');
+        tgApp.setBackgroundColor('#0B0614');
       } catch (e) {}
     }
 
@@ -968,15 +1068,15 @@
     }
 
     // ============================================================================
-    // РАНГИ ИГРОКА ПО РЕПУТАЦИИ
+    // РАНГИ ИГРОКА В ВАЙС-СИТИ
     // ============================================================================
     const PLAYER_RANKS = [
       { minRep: 0, title: 'ШЕСТЁРКА' },
       { minRep: 40, title: 'БЕГУНОК' },
       { minRep: 120, title: 'МЕДВЕЖАТНИК' },
       { minRep: 280, title: 'АВТОРИТЕТ' },
-      { minRep: 600, title: 'КОРОЛЬ НОЧИ' },
-      { minRep: 1200, title: 'ЛЕГЕНДА СИНДИКАТА' }
+      { minRep: 600, title: 'КОРОЛЬ ВАЙС-СИТИ' },
+      { minRep: 1200, title: 'ЛЕГЕНДА ЛЕОНИДЫ' }
     ];
 
     function getPlayerRank(rep) {
@@ -987,75 +1087,68 @@
       return current;
     }
 
-    // ============================================================================
-    // КОНСТАНТЫ ТЮРЬМЫ И ВЗЯТКИ
-    // ============================================================================
-    const WITNESS_SPOTTED_CHANCE = 0.10; // 10% шанс при взломе, что спалят прохожие
-    const COP_BRIBE_SUCCESS_CHANCE = 0.50; // 50% на 50% что коп возьмёт взятку
-    const JAIL_DURATION_MS = 5 * 24 * 60 * 60 * 1000; // 5 лет = 5 реальных дней в мс
-    const BAILOUT_SC_COST = 250; // Стоимость УДО через Чёрный рынок
+    const WITNESS_SPOTTED_CHANCE = 0.10;
+    const COP_BRIBE_SUCCESS_CHANCE = 0.50;
+    const JAIL_DURATION_MS = 5 * 24 * 60 * 60 * 1000;
+    const BAILOUT_SC_COST = 250;
 
     // ============================================================================
-    // БАЗА АВТОМОБИЛЕЙ (10 УНИКАЛЬНЫХ КУЗОВОВ)
+    // БАЗА АВТОМОБИЛЕЙ
     // ============================================================================
     const CAR_CATALOG = [
-      { id: 'vaz_2107', name: 'VAZ-2107 Classic', tier: 1, basePI: 110, value: 900, parts: 8, bodyType: 'box_sedan', defaultColor: '#D1D5DB', wheelBase: 112, roofH: 24, hoodL: 42, trunkL: 34 },
-      { id: 'civic_eg6', name: 'Civic EG6 Hatch', tier: 1, basePI: 145, value: 1650, parts: 12, bodyType: 'hatch', defaultColor: '#EF4444', wheelBase: 110, roofH: 23, hoodL: 40, trunkL: 16 },
-      { id: 'e36_coupe', name: 'Bavaria E36 Coupe', tier: 2, basePI: 195, value: 3200, parts: 20, bodyType: 'coupe', defaultColor: '#1E3A8A', wheelBase: 118, roofH: 22, hoodL: 48, trunkL: 32 },
-      { id: 'silvia_s15', name: 'Silvia S15 Spec-R', tier: 2, basePI: 235, value: 4800, parts: 28, bodyType: 'jdm_coupe', defaultColor: '#FACC15', wheelBase: 118, roofH: 20, hoodL: 50, trunkL: 28 },
-      { id: 'charger_rt', name: 'Charger R/T 1970', tier: 3, basePI: 285, value: 7500, parts: 38, bodyType: 'muscle', defaultColor: '#1F2937', wheelBase: 126, roofH: 21, hoodL: 56, trunkL: 36 },
-      { id: 'skyline_r34', name: 'Skyline GT-R R34', tier: 3, basePI: 330, value: 11200, parts: 50, bodyType: 'gtr', defaultColor: '#2563EB', wheelBase: 120, roofH: 22, hoodL: 48, trunkL: 30 },
-      { id: 'supra_a80', name: 'Supra RZ Twin-Turbo', tier: 3, basePI: 350, value: 13000, parts: 56, bodyType: 'aero_gt', defaultColor: '#FF5E1A', wheelBase: 120, roofH: 20, hoodL: 52, trunkL: 24 },
-      { id: 'g_wagon', name: 'G-Class V8 Biturbo', tier: 4, basePI: 380, value: 18500, parts: 72, bodyType: 'suv_box', defaultColor: '#111827', wheelBase: 124, roofH: 32, hoodL: 46, trunkL: 14 },
-      { id: 'porsche_gt3', name: '911 GT3 RS', tier: 4, basePI: 440, value: 27000, parts: 95, bodyType: 'rear_engine', defaultColor: '#A3E635', wheelBase: 116, roofH: 19, hoodL: 44, trunkL: 24 },
-      { id: 'huracan_evo', name: 'Huracan V10 Performante', tier: 4, basePI: 510, value: 42000, parts: 130, bodyType: 'supercar', defaultColor: '#F97316', wheelBase: 122, roofH: 17, hoodL: 46, trunkL: 26 }
+      { id: 'vaz_2107', name: 'VAZ-2107 Classic', tier: 1, basePI: 110, value: 900, parts: 8, bodyType: 'box_sedan', defaultColor: '#F3F4F6', wheelBase: 112, roofH: 24 },
+      { id: 'civic_eg6', name: 'Civic EG6 Hatch', tier: 1, basePI: 145, value: 1650, parts: 12, bodyType: 'hatch', defaultColor: '#FF2E93', wheelBase: 110, roofH: 23 },
+      { id: 'e36_coupe', name: 'Bavaria E36 Coupe', tier: 2, basePI: 195, value: 3200, parts: 20, bodyType: 'coupe', defaultColor: '#00F0FF', wheelBase: 118, roofH: 22 },
+      { id: 'silvia_s15', name: 'Silvia S15 Spec-R', tier: 2, basePI: 235, value: 4800, parts: 28, bodyType: 'jdm_coupe', defaultColor: '#FFD13B', wheelBase: 118, roofH: 20 },
+      { id: 'charger_rt', name: 'Charger R/T 1970', tier: 3, basePI: 285, value: 7500, parts: 38, bodyType: 'muscle', defaultColor: '#1F1235', wheelBase: 126, roofH: 21 },
+      { id: 'skyline_r34', name: 'Skyline GT-R R34', tier: 3, basePI: 330, value: 11200, parts: 50, bodyType: 'gtr', defaultColor: '#2563EB', wheelBase: 120, roofH: 22 },
+      { id: 'supra_a80', name: 'Supra RZ Twin-Turbo', tier: 3, basePI: 350, value: 13000, parts: 56, bodyType: 'aero_gt', defaultColor: '#FF8A00', wheelBase: 120, roofH: 20 },
+      { id: 'g_wagon', name: 'G-Class V8 Biturbo', tier: 4, basePI: 380, value: 18500, parts: 72, bodyType: 'suv_box', defaultColor: '#18181B', wheelBase: 124, roofH: 32 },
+      { id: 'porsche_gt3', name: '911 GT3 RS', tier: 4, basePI: 440, value: 27000, parts: 95, bodyType: 'rear_engine', defaultColor: '#39FF88', wheelBase: 116, roofH: 19 },
+      { id: 'huracan_evo', name: 'Huracan V10 Performante', tier: 4, basePI: 510, value: 42000, parts: 130, bodyType: 'supercar', defaultColor: '#FF2E93', wheelBase: 122, roofH: 17 }
     ];
 
     const DISTRICTS = [
-      { id: 'slums', name: 'Промзона и Гаражи', reqRep: 0, heatGain: 12, bribeCost: 400, pins: 3, pinSpeed: 1.5, pool: ['vaz_2107', 'civic_eg6'], desc: 'Старые замки, минимум патрулей. Идеально для старта.' },
-      { id: 'docks', name: 'Ночные Доки', reqRep: 30, heatGain: 20, bribeCost: 1100, pins: 4, pinSpeed: 1.9, pool: ['civic_eg6', 'e36_coupe', 'silvia_s15'], desc: 'Стритрейсерские корчи у причалов. Средний риск облавы.' },
-      { id: 'downtown', name: 'Финансовый Центр', reqRep: 100, heatGain: 28, bribeCost: 2800, pins: 5, pinSpeed: 2.3, pool: ['charger_rt', 'skyline_r34', 'supra_a80'], desc: 'Охраняемые паркинги бизнес-центров. Серьёзные тачки.' },
-      { id: 'hills', name: 'Вайнвуд-Хиллз', reqRep: 250, heatGain: 38, bribeCost: 6500, pins: 6, pinSpeed: 2.7, pool: ['g_wagon', 'porsche_gt3', 'huracan_evo'], desc: 'Особняки элиты. Спутниковые сигналки и перехватчики.' }
+      { id: 'slums', name: 'Порт Геллхорн (Доки)', reqRep: 0, heatGain: 12, bribeCost: 400, pins: 3, pool: ['vaz_2107', 'civic_eg6'], desc: 'Старые гаражи у причалов. Минимум патрулей для старта.' },
+      { id: 'docks', name: 'Маленькая Гавана', reqRep: 30, heatGain: 20, bribeCost: 1100, pins: 4, pool: ['civic_eg6', 'e36_coupe', 'silvia_s15'], desc: 'Уличные гонщики и ночные клубы. Средний риск облавы.' },
+      { id: 'downtown', name: 'Даунтаун Вайс-Сити', reqRep: 100, heatGain: 28, bribeCost: 2800, pins: 5, pool: ['charger_rt', 'skyline_r34', 'supra_a80'], desc: 'Неоновые паркинги небоскрёбов. Мощные спорткары.' },
+      { id: 'hills', name: 'Оушен-Бич & Стар-Айленд', reqRep: 250, heatGain: 38, bribeCost: 6500, pins: 6, pool: ['g_wagon', 'porsche_gt3', 'huracan_evo'], desc: 'Виллы миллионеров у океана. Спутниковая охрана.' }
     ];
 
     const RIVALS = [
-      { id: 'r1', name: 'Коля «Карбюратор»', carId: 'vaz_2107', pi: 125, bet: 300, prize: 750, rep: 15 },
+      { id: 'r1', name: 'Рико «Карбюратор»', carId: 'vaz_2107', pi: 125, bet: 300, prize: 750, rep: 15 },
       { id: 'r2', name: 'Дэн «Отсечка»', carId: 'silvia_s15', pi: 230, bet: 900, prize: 2200, rep: 35 },
       { id: 'r3', name: 'Винс «Чарджер»', carId: 'charger_rt', pi: 310, bet: 2200, prize: 5400, rep: 65 },
       { id: 'r4', name: 'Акира «Годзилла»', carId: 'skyline_r34', pi: 390, bet: 4500, prize: 11000, rep: 110 },
-      { id: 'r5', name: 'Король Ночи (БОСС)', carId: 'huracan_evo', pi: 520, bet: 10000, prize: 26000, rep: 250 }
+      { id: 'r5', name: 'Король Оушен-Бич (БОСС)', carId: 'huracan_evo', pi: 520, bet: 10000, prize: 26000, rep: 250 }
     ];
 
     const PAINT_PALETTE = [
-      '#D1D5DB', '#1F2937', '#EF4444', '#FF5E1A', '#FACC15', '#A3E635', '#2563EB', '#38BDF8', '#9333EA', '#EC4899'
+      '#F3F4F6', '#18181B', '#FF2E93', '#FF8A00', '#FFD13B', '#39FF88', '#00F0FF', '#3B82F6', '#A855F7', '#F43F5E'
     ];
 
-    // ============================================================================
-    // КАТАЛОГ ЧЁРНОГО РЫНКА (ВИЗУАЛЬНЫЙ ДОНАТ + СЛОТЫ ГАРАЖА)
-    // ============================================================================
     const BLACK_MARKET_ITEMS = [
-      { id: 'slot_pack', category: 'ГАРАЖ', name: 'Расширение ангара (+7 мест)', desc: 'Увеличивает вместимость отстойника с 5 до 12 машин для коллекции.', price: 150, type: 'account' },
-      { id: 'neon_lime', category: 'НЕОН ДНИЩА', name: 'Неон: Кислотный Лайм', desc: 'Яркая зелёная подсветка асфальта под порогами в гараже и гонке.', price: 80, type: 'underglow', value: '#A3E635' },
-      { id: 'neon_cyan', category: 'НЕОН ДНИЩА', name: 'Неон: Крио-Синий', desc: 'Холодный голубой неон в стиле ночного андеграунда.', price: 80, type: 'underglow', value: '#38BDF8' },
-      { id: 'neon_crimson', category: 'НЕОН ДНИЩА', name: 'Неон: Багровый Импульс', desc: 'Агрессивная красная подсветка днища.', price: 90, type: 'underglow', value: '#EF4444' },
-      { id: 'neon_gold', category: 'НЕОН ДНИЩА', name: 'Неон: Золото Синдиката', desc: 'Статусная золотая подсветка под кузовом.', price: 120, type: 'underglow', value: '#FACC15' },
-      { id: 'livery_stripes', category: 'ВИНИЛЫ', name: 'Ливрея: Гоночные полосы', desc: 'Контрастные спортивные полосы вдоль кузова и крыши.', price: 100, type: 'livery', value: 'stripes' },
-      { id: 'livery_carbon', category: 'ВИНИЛЫ', name: 'Обвес: Карбоновый капот', desc: 'Облегчённый матово-чёрный карбон на капоте и крыше.', price: 130, type: 'livery', value: 'carbon' },
-      { id: 'livery_camo', category: 'ВИНИЛЫ', name: 'Ливрея: Ночной Камуфляж', desc: 'Геометрический урбан-камуфляж на бортах автомобиля.', price: 150, type: 'livery', value: 'camo' },
-      { id: 'rims_gold', category: 'ДИСКИ', name: 'Ковка: BBS Gold', desc: 'Легендарные золотые диски с глубокой полкой.', price: 90, type: 'rims', value: '#FACC15' },
-      { id: 'rims_white', category: 'ДИСКИ', name: 'Ковка: TE37 White', desc: 'Белые спортивные диски в стиле JDM-классики.', price: 90, type: 'rims', value: '#F3F4F6' },
-      { id: 'rims_crimson', category: 'ДИСКИ', name: 'Диски: Redline Anodized', desc: 'Анодированные красные спицы и обод.', price: 110, type: 'rims', value: '#EF4444' },
-      { id: 'flame_blue', category: 'ВЫХЛОП', name: 'Выхлоп: Титановый Синий', desc: 'Синее пламя при отстрелах и впрыске закиси азота.', price: 110, type: 'flame', value: '#38BDF8' },
-      { id: 'flame_purple', category: 'ВЫХЛОП', name: 'Выхлоп: Плазма Фиолет', desc: 'Фиолетовые языки пламени из глушителя.', price: 120, type: 'flame', value: '#C084FC' },
-      { id: 'flame_green', category: 'ВЫХЛОП', name: 'Выхлоп: Нитрометан Лайм', desc: 'Кислотно-зелёный огонь на переключениях.', price: 120, type: 'flame', value: '#A3E635' },
-      { id: 'smoke_red', category: 'ДЫМ ШИН', name: 'Резина: Красный дым', desc: 'Густой красный дым из-под колёс на старте.', price: 85, type: 'smoke', value: 'rgba(239, 68, 68, 0.55)' },
-      { id: 'smoke_gold', category: 'ДЫМ ШИН', name: 'Резина: Жёлтый дым', desc: 'Ярко-жёлтый дым пробуксовки при Launch Control.', price: 85, type: 'smoke', value: 'rgba(250, 204, 21, 0.55)' }
+      { id: 'slot_pack', category: 'ГАРАЖ', name: 'Расширение ангара (+7 мест)', desc: 'Увеличивает вместимость отстойника с 5 до 12 машин.', price: 150, type: 'account' },
+      { id: 'neon_pink', category: 'НЕОН ДНИЩА', name: 'Неон: Vice Pink', desc: 'Фирменная розовая подсветка асфальта в стиле Майами.', price: 80, type: 'underglow', value: '#FF2E93' },
+      { id: 'neon_cyan', category: 'НЕОН ДНИЩА', name: 'Неон: Ocean Cyan', desc: 'Яркий бирюзовый неон под порогами в гараже и гонке.', price: 80, type: 'underglow', value: '#00F0FF' },
+      { id: 'neon_lime', category: 'НЕОН ДНИЩА', name: 'Неон: Acid Lime', desc: 'Кислотно-зелёная подсветка днища.', price: 90, type: 'underglow', value: '#39FF88' },
+      { id: 'neon_gold', category: 'НЕОН ДНИЩА', name: 'Неон: Sunset Gold', desc: 'Золотое свечение заката под кузовом.', price: 120, type: 'underglow', value: '#FFD13B' },
+      { id: 'livery_stripes', category: 'ВИНИЛЫ', name: 'Ливрея: Гоночные полосы', desc: 'Контрастные спортивные полосы вдоль кузова.', price: 100, type: 'livery', value: 'stripes' },
+      { id: 'livery_carbon', category: 'ВИНИЛЫ', name: 'Обвес: Карбоновый капот', desc: 'Облегчённый матовый карбон на капоте и крыше.', price: 130, type: 'livery', value: 'carbon' },
+      { id: 'livery_camo', category: 'ВИНИЛЫ', name: 'Ливрея: Ночной Камуфляж', desc: 'Геометрический урбан-камуфляж на бортах авто.', price: 150, type: 'livery', value: 'camo' },
+      { id: 'rims_gold', category: 'ДИСКИ', name: 'Ковка: BBS Gold', desc: 'Легендарные золотые диски с глубокой полкой.', price: 90, type: 'rims', value: '#FFD13B' },
+      { id: 'rims_cyan', category: 'ДИСКИ', name: 'Диски: Vice Cyan', desc: 'Анодированные бирюзовые спицы и обод.', price: 95, type: 'rims', value: '#00F0FF' },
+      { id: 'rims_white', category: 'ДИСКИ', name: 'Ковка: TE37 White', desc: 'Белые спортивные диски JDM-классики.', price: 90, type: 'rims', value: '#F3F4F6' },
+      { id: 'flame_pink', category: 'ВЫХЛОП', name: 'Выхлоп: Неоновый Пурпур', desc: 'Ярко-розовое пламя при отстрелах и нитро.', price: 110, type: 'flame', value: '#FF2E93' },
+      { id: 'flame_blue', category: 'ВЫХЛОП', name: 'Выхлоп: Титановый Синий', desc: 'Голубое пламя из глушителя на переключениях.', price: 110, type: 'flame', value: '#00F0FF' },
+      { id: 'smoke_pink', category: 'ДЫМ ШИН', name: 'Резина: Розовый дым', desc: 'Густой розовый дым из-под колёс на старте.', price: 85, type: 'smoke', value: 'rgba(255, 46, 147, 0.55)' },
+      { id: 'smoke_cyan', category: 'ДЫМ ШИН', name: 'Резина: Бирюзовый дым', desc: 'Яркий бирюзовый дым пробуксовки.', price: 85, type: 'smoke', value: 'rgba(0, 240, 255, 0.55)' }
     ];
 
     // ============================================================================
     // СОСТОЯНИЕ ИГРЫ И СОХРАНЕНИЕ
     // ============================================================================
-    const SAVE_KEY = 'underground_chop_drift_v5';
+    const SAVE_KEY = 'underground_vice_edition_v1';
 
     let state = {
       cash: 600,
@@ -1079,20 +1172,8 @@
         name: base.name,
         isHot: isHot,
         color: base.defaultColor,
-        upgrades: {
-          engine: 0,
-          gearbox: 0,
-          suspension: 0,
-          nitro: 0,
-          aero: 0
-        },
-        cosmetics: {
-          underglow: null,
-          livery: null,
-          rims: null,
-          flame: null,
-          smoke: null
-        }
+        upgrades: { engine: 0, gearbox: 0, suspension: 0, nitro: 0, aero: 0 },
+        cosmetics: { underglow: null, livery: null, rims: null, flame: null, smoke: null }
       };
     }
 
@@ -1103,9 +1184,7 @@
     }
 
     function saveGame() {
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function loadGame() {
@@ -1130,13 +1209,10 @@
         const clean = state.garage.find(c => !c.isHot) || state.garage[0];
         state.activeCarUid = clean ? clean.uid : null;
       }
-      if (!state.contractCarId) {
-        pickNewContract();
-      }
+      if (!state.contractCarId) pickNewContract();
     }
 
     function pickNewContract() {
-      // Подбираем машину в контракт из открытых игроку районов
       const unlockedPools = DISTRICTS.filter(d => state.rep >= d.reqRep).flatMap(d => d.pool);
       const uniqueIds = [...new Set(unlockedPools.length ? unlockedPools : ['vaz_2107', 'civic_eg6'])];
       state.contractCarId = uniqueIds[Math.floor(Math.random() * uniqueIds.length)];
@@ -1144,7 +1220,7 @@
 
     window.rerollContract = function() {
       if (state.cash < 150) {
-        toast('Нужно $150, чтобы обновить заказ у перекупа!', 'var(--danger)');
+        toast('Нужно $150, чтобы обновить заказ у перекупа!', 'var(--vice-danger)');
         return;
       }
       state.cash -= 150;
@@ -1157,12 +1233,12 @@
 
     window.deliverContractCar = function() {
       if (state.garage.length <= 1) {
-        toast('Оставь хотя бы одну машину в гараже!', 'var(--danger)');
+        toast('Оставь хотя бы одну машину в гараже!', 'var(--vice-danger)');
         return;
       }
       const matchIdx = state.garage.findIndex(c => c.carId === state.contractCarId && !c.isHot);
       if (matchIdx === -1) {
-        toast('Нужна чистая (не в розыске) машина нужной модели!', 'var(--danger)');
+        toast('Нужна чистая (не в розыске) машина нужной модели!', 'var(--vice-danger)');
         return;
       }
       const car = state.garage[matchIdx];
@@ -1180,10 +1256,11 @@
       pickNewContract();
       playTone(860, 'triangle', 0.22);
       triggerHaptic('success');
-      toast(`Контракт выполнен! Получено $${rewardCash.toLocaleString()} и +${rewardRep} REP!`, 'var(--lime)');
+      toast(`Контракт выполнен! +$${rewardCash.toLocaleString()} и +${rewardRep} REP!`, 'var(--vice-lime)');
       saveGame();
       renderAll();
     };
+
     function updateHeader() {
       document.getElementById('uiCash').textContent = '$' + state.cash.toLocaleString();
       document.getElementById('uiParts').textContent = state.parts;
@@ -1192,33 +1269,32 @@
       document.getElementById('uiHeat').textContent = state.heat + '%';
       document.getElementById('uiRankBadge').textContent = getPlayerRank(state.rep);
       document.getElementById('btnLayLow').disabled = state.cash < 250 || state.heat === 0;
-      document.getElementById('garageSlotsBadge').textContent = `Мест в гараже: ${state.garage.length} / ${state.maxSlots}`;
+      document.getElementById('garageSlotsBadge').textContent = `Гараж: ${state.garage.length}/${state.maxSlots}`;
 
-      // Обновление баннера контракта
+      // Звёзды розыска как в GTA
+      const starsCount = Math.min(5, Math.ceil(state.heat / 20));
+      document.getElementById('uiWantedStars').textContent = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+
       const targetBase = CAR_CATALOG.find(c => c.id === state.contractCarId) || CAR_CATALOG[0];
       const matchingCar = state.garage.find(c => c.carId === state.contractCarId && !c.isHot);
       const canDeliver = Boolean(matchingCar) && state.garage.length > 1;
       const contractPrize = Math.round(targetBase.value * 2.2);
 
-      document.getElementById('contractTargetName').textContent = `Цель: ${targetBase.name} — Награда: $${contractPrize.toLocaleString()} + ${targetBase.tier * 25} REP`;
+      document.getElementById('contractTargetName').textContent = `${targetBase.name} • $${contractPrize.toLocaleString()}`;
       document.getElementById('btnDeliverContract').disabled = !canDeliver;
       document.getElementById('btnDeliverContract').textContent = canDeliver ? `СДАТЬ ЗА $${contractPrize.toLocaleString()}` : 'НЕТ ЧИСТОЙ ТАЧКИ';
     }
 
     // ============================================================================
-    // ПРОВЕРКА ТЮРЕМНОГО СРОКА (5 ЛЕТ = 5 РЕАЛЬНЫХ ДНЕЙ)
+    // ТЮРЬМА И ВЗЯТКА
     // ============================================================================
-    function isPlayerJailed() {
-      return state.jailedUntil && Date.now() < state.jailedUntil;
-    }
-
+    function isPlayerJailed() { return state.jailedUntil && Date.now() < state.jailedUntil; }
     function sendToJail() {
       state.jailedUntil = Date.now() + JAIL_DURATION_MS;
       state.heat = 0;
       saveGame();
       checkJailScreen();
     }
-
     function checkJailScreen() {
       const overlay = document.getElementById('jailOverlay');
       if (isPlayerJailed()) {
@@ -1228,48 +1304,37 @@
         if (state.jailedUntil > 0) {
           state.jailedUntil = 0;
           saveGame();
-          toast('Срок окончен! Ты вышел на свободу.', 'var(--lime)');
+          toast('Срок окончен! Ты снова на улицах Вайс-Сити.', 'var(--vice-lime)');
         }
         overlay.classList.remove('open');
       }
     }
-
     function updateJailTimer() {
-      if (!isPlayerJailed()) {
-        checkJailScreen();
-        return;
-      }
+      if (!isPlayerJailed()) { checkJailScreen(); return; }
       const rem = Math.max(0, state.jailedUntil - Date.now());
       const days = Math.floor(rem / (24 * 3600 * 1000));
       const hours = Math.floor((rem % (24 * 3600 * 1000)) / (3600 * 1000));
       const mins = Math.floor((rem % (3600 * 1000)) / (60 * 1000));
       const secs = Math.floor((rem % (60 * 1000)) / 1000);
-
       const pad = n => String(n).padStart(2, '0');
       document.getElementById('jailCountdownText').textContent = `${pad(days)}д ${pad(hours)}ч ${pad(mins)}м ${pad(secs)}с`;
       document.getElementById('jailTokensInfo').textContent = `${state.tokens} SC`;
-      const bailBtn = document.getElementById('btnBailoutTokens');
-      bailBtn.disabled = state.tokens < BAILOUT_SC_COST;
+      document.getElementById('btnBailoutTokens').disabled = state.tokens < BAILOUT_SC_COST;
     }
-
     window.bailoutWithTokens = function() {
-      if (state.tokens < BAILOUT_SC_COST) {
-        toast(`Не хватает жетонов! Нужно ${BAILOUT_SC_COST} SC.`, 'var(--danger)');
-        return;
-      }
+      if (state.tokens < BAILOUT_SC_COST) return;
       state.tokens -= BAILOUT_SC_COST;
       state.jailedUntil = 0;
       saveGame();
       playTone(780, 'triangle', 0.2);
-      toast('Связи в суде сработали! Ты вышел по УДО.', 'var(--gold)');
+      toast('Связи сработали! Ты вышел по УДО.', 'var(--vice-gold)');
       checkJailScreen();
       renderAll();
     };
-
     setInterval(updateJailTimer, 1000);
 
     // ============================================================================
-    // АУДИО-СИНТЕЗАТОР (WEB AUDIO API)
+    // АУДИО И УВЕДОМЛЕНИЯ
     // ============================================================================
     let audioCtx = null;
     function initAudio() {
@@ -1279,7 +1344,6 @@
       }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }
-
     function playTone(freq, type, duration, vol = 0.08) {
       try {
         initAudio();
@@ -1296,29 +1360,26 @@
         osc.stop(audioCtx.currentTime + duration);
       } catch (e) {}
     }
-
     function playPoliceSiren() {
       playTone(680, 'sawtooth', 0.22, 0.12);
       setTimeout(() => playTone(510, 'sawtooth', 0.28, 0.12), 210);
     }
-
     function playBackfire() {
       playTone(95, 'sawtooth', 0.14, 0.14);
       setTimeout(() => playTone(65, 'square', 0.12, 0.12), 45);
     }
-
-    function toast(msg, color = 'var(--accent)') {
+    function toast(msg, color = 'var(--vice-pink)') {
       const box = document.getElementById('toastBox');
       const el = document.createElement('div');
       el.className = 'toast';
       el.style.borderLeftColor = color;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 3800);
+      setTimeout(() => el.remove(), 3400);
     }
 
     // ============================================================================
-    // ДВИЖОК ОТРИСОВКИ УНИКАЛЬНЫХ АВТО В ПРОФИЛЬ + ПОДДЕРЖКА PNG-СПРАЙТОВ
+    // ОТРИСОВКА УНИКАЛЬНЫХ АВТО В ПРОФИЛЬ
     // ============================================================================
     function drawSideProfileCar(ctx, car, centerX, groundY, scale = 1, opts = {}) {
       const base = CAR_CATALOG.find(c => c.id === car.carId) || CAR_CATALOG[0];
@@ -1335,22 +1396,19 @@
       const drop = u.suspension * 1.1;
       const customCfg = CUSTOM_SPRITE_CONFIG[car.carId];
 
-      // 1. НЕОНОВАЯ ПОДСВЕТКА ДНИЩА
       if (cos.underglow) {
         ctx.save();
         ctx.fillStyle = cos.underglow;
-        ctx.globalAlpha = 0.28 + Math.sin(Date.now() * 0.006) * 0.08;
+        ctx.globalAlpha = 0.32 + Math.sin(Date.now() * 0.006) * 0.08;
         ctx.fillRect(-74, -4, 148, 5);
-        ctx.globalAlpha = 0.85;
+        ctx.globalAlpha = 0.9;
         ctx.fillRect(-62, -6 + drop * 0.3, 124, 2);
         ctx.restore();
       }
 
-      // 2. ТЕНЬ ПОД МАШИНОЙ
       ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
       ctx.fillRect(-78, -2, 156, 4);
 
-      // ЕСЛИ ПОДКЛЮЧЕН ПОЛЬЗОВАТЕЛЬСКИЙ PNG-СПРАЙТ
       if (customCfg && customCfg.bodySprite) {
         const img = getSpriteImage(customCfg.bodySprite);
         const w = customCfg.width || 180;
@@ -1373,27 +1431,22 @@
         return;
       }
 
-      // 3. ПРОЦЕДУРНАЯ ОТРИСОВКА УНИКАЛЬНЫХ КУЗОВОВ
       const wheelR = base.bodyType === 'suv_box' ? 16 : 13.5;
       const halfWB = base.wheelBase / 2;
       const rearX = -halfWB;
       const frontX = halfWB;
       const wheelY = -wheelR;
 
-      if (showSmoke) {
-        drawTireSmoke(ctx, rearX, 0, cos.smoke);
-      }
+      if (showSmoke) drawTireSmoke(ctx, rearX, 0, cos.smoke);
 
       const bodyBottom = -11 + drop;
       const beltY = -25 + drop;
       const roofY = beltY - base.roofH + (base.bodyType === 'supercar' ? 3 : 0);
 
-      if (showFlame) {
-        drawExhaustFlame(ctx, rearX - 28, bodyBottom - 3, cos.flame);
-      }
+      if (showFlame) drawExhaustFlame(ctx, rearX - 28, bodyBottom - 3, cos.flame);
 
       ctx.fillStyle = car.color || base.defaultColor;
-      ctx.strokeStyle = '#0B0D10';
+      ctx.strokeStyle = '#090410';
       ctx.lineWidth = 1.6;
 
       ctx.beginPath();
@@ -1460,25 +1513,23 @@
       ctx.fill();
       ctx.stroke();
 
-      // 4. ВИНИЛЫ И ЛИВРЕИ
       if (cos.livery === 'stripes') {
-        ctx.fillStyle = '#F3F4F6';
+        ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(rearX - 22, beltY + 3, (frontX - rearX) + 44, 3.5);
-        ctx.fillStyle = '#111317';
+        ctx.fillStyle = '#0B0614';
         ctx.fillRect(rearX - 22, beltY + 7.5, (frontX - rearX) + 44, 1.5);
       } else if (cos.livery === 'carbon') {
-        ctx.fillStyle = '#14171C';
+        ctx.fillStyle = '#150C24';
         ctx.fillRect(frontX - 8, beltY + 1, 32, 4);
         ctx.fillRect(rearX + 6, roofY, (frontX - rearX) - 30, 3);
       } else if (cos.livery === 'camo') {
-        ctx.fillStyle = 'rgba(17, 19, 23, 0.55)';
+        ctx.fillStyle = 'rgba(11, 6, 20, 0.55)';
         ctx.fillRect(rearX + 10, beltY + 2, 18, 7);
         ctx.fillRect(rearX + 36, beltY + 5, 22, 6);
         ctx.fillRect(frontX - 18, beltY + 2, 16, 7);
       }
 
-      // 5. ОСТЕКЛЕНИЕ САЛОНА
-      ctx.fillStyle = '#12161F';
+      ctx.fillStyle = '#130A22';
       ctx.beginPath();
       if (base.bodyType === 'hatch') {
         ctx.moveTo(rearX - 14, beltY - 1);
@@ -1504,17 +1555,16 @@
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = '#2B313D';
+      ctx.strokeStyle = '#3B2363';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo((rearX + frontX) / 2 - 2, roofY + 2);
       ctx.lineTo((rearX + frontX) / 2 - 2, bodyBottom - 2);
       ctx.stroke();
 
-      // 6. ТЮНИНГ-ОБВЕСЫ
       if (u.engine >= 3) {
-        ctx.fillStyle = '#1F242D';
-        ctx.strokeStyle = '#9CA3AF';
+        ctx.fillStyle = '#1F1235';
+        ctx.strokeStyle = '#00F0FF';
         ctx.lineWidth = 1;
         ctx.fillRect(frontX - 4, beltY - 3, 14, 4);
         ctx.strokeRect(frontX - 4, beltY - 3, 14, 4);
@@ -1522,23 +1572,22 @@
 
       if (u.aero >= 1 || base.bodyType === 'rear_engine') {
         const wingH = 6 + u.aero * 1.8;
-        ctx.fillStyle = '#111317';
+        ctx.fillStyle = '#0B0614';
         ctx.fillRect(rearX - 20, beltY - wingH, 3, wingH);
         ctx.fillRect(rearX - 26, beltY - wingH - 2, 15, 3);
       }
 
       if (u.aero >= 2) {
-        ctx.fillStyle = '#111317';
+        ctx.fillStyle = '#0B0614';
         ctx.fillRect(frontX + 16, bodyBottom - 1, 14, 3);
       }
 
-      // 7. ФАРЫ
-      ctx.fillStyle = '#FACC15';
+      ctx.fillStyle = '#00F0FF';
       ctx.fillRect(frontX + 23, beltY + 5, 4, 3);
-      ctx.fillStyle = '#EF4444';
+      ctx.fillStyle = '#FF2E93';
       ctx.fillRect(rearX - 26, beltY + 2, 3, 4);
 
-      ctx.fillStyle = 'rgba(250, 204, 21, 0.14)';
+      ctx.fillStyle = 'rgba(0, 240, 255, 0.14)';
       ctx.beginPath();
       ctx.moveTo(frontX + 27, beltY + 6);
       ctx.lineTo(frontX + 95, beltY - 4);
@@ -1546,8 +1595,7 @@
       ctx.closePath();
       ctx.fill();
 
-      // 8. КОЛЁСА
-      ctx.fillStyle = '#0B0D10';
+      ctx.fillStyle = '#090410';
       ctx.beginPath();
       ctx.arc(rearX, wheelY, wheelR + 2.5, Math.PI, 0);
       ctx.arc(frontX, wheelY, wheelR + 2.5, Math.PI, 0);
@@ -1573,28 +1621,28 @@
         }
       }
 
-      ctx.fillStyle = '#14161A';
+      ctx.fillStyle = '#120922';
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#2E3440';
+      ctx.strokeStyle = '#3B2363';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      ctx.fillStyle = rimColor || '#9CA3AF';
+      ctx.fillStyle = rimColor || '#E2D4F0';
       ctx.beginPath();
       ctx.arc(0, 0, r * 0.64, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#111317';
+      ctx.fillStyle = '#0B0614';
       ctx.beginPath();
       ctx.arc(0, 0, r * 0.48, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#FF5E1A';
+      ctx.fillStyle = '#FF2E93';
       ctx.fillRect(r * 0.12, -r * 0.34, r * 0.26, r * 0.24);
 
-      ctx.strokeStyle = rimColor || '#D1D5DB';
+      ctx.strokeStyle = rimColor || '#F3E8FF';
       ctx.lineWidth = 2;
       for (let i = 0; i < 5; i++) {
         const a = (i * Math.PI * 2) / 5;
@@ -1604,7 +1652,7 @@
         ctx.stroke();
       }
 
-      ctx.fillStyle = '#F3F4F6';
+      ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
       ctx.arc(0, 0, 2, 0, Math.PI * 2);
       ctx.fill();
@@ -1613,7 +1661,7 @@
     }
 
     function drawExhaustFlame(ctx, x, y, customColor) {
-      const mainColor = customColor || '#FF5E1A';
+      const mainColor = customColor || '#FF2E93';
       const len = 18 + Math.random() * 18;
       ctx.save();
       ctx.fillStyle = mainColor;
@@ -1636,7 +1684,7 @@
 
     function drawTireSmoke(ctx, x, y, customColor) {
       ctx.save();
-      ctx.fillStyle = customColor || 'rgba(209, 213, 219, 0.35)';
+      ctx.fillStyle = customColor || 'rgba(255, 184, 220, 0.35)';
       for (let i = 0; i < 4; i++) {
         const ox = -i * 10 - Math.random() * 6;
         const oy = -4 - Math.random() * 10;
@@ -1649,7 +1697,7 @@
     }
 
     // ============================================================================
-    // НАВИГАЦИЯ И ОБНОВЛЕНИЕ ШАПКИ
+    // НАВИГАЦИЯ
     // ============================================================================
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1658,6 +1706,7 @@
         document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        triggerHaptic('light');
         renderAll();
       });
     });
@@ -1667,13 +1716,14 @@
       state.cash -= 250;
       state.heat = 0;
       playTone(440, 'triangle', 0.12);
-      toast('Ты залёг на дно. Розыск полиции сброшен до 0%.', 'var(--lime)');
+      triggerHaptic('medium');
+      toast('Ты залёг на дно. Звёзды розыска сброшены!', 'var(--vice-lime)');
       saveGame();
       renderAll();
     });
 
     // ============================================================================
-    // 1. УГОН: ТРЁХЭТАПНЫЙ ВЗЛОМ И ОБЛАВА КОПОВ (10% ШАНС + ВЗЯТКА 50/50)
+    // 1. УГОН: ТРЁХЭТАПНЫЙ ВЗЛОМ И ОБЛАВА КОПОВ
     // ============================================================================
     let lockpickState = null;
     let pendingCopBustDistrict = null;
@@ -1689,20 +1739,20 @@
           <div>
             <div class="card-header">
               <div class="card-title">${d.name}</div>
-              <span class="badge ${locked ? 'badge-hot' : 'badge-clean'}">${locked ? 'Нужно ' + d.reqRep + ' REP' : 'Открыто'}</span>
+              <span class="badge ${locked ? 'badge-hot' : 'badge-clean'}">${locked ? d.reqRep + ' REP' : 'ОТКРЫТО'}</span>
             </div>
-            <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${d.desc}</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">${d.desc}</p>
             <div class="specs-row" style="margin-top:8px;">
-              <span>Этапов: 3</span>
+              <span>3 этапа взлома</span>
               <span>•</span>
-              <span>Пинов замка: ${d.pins}</span>
+              <span>Пинов: ${d.pins}</span>
               <span>•</span>
               <span>Розыск: +${d.heatGain}%</span>
             </div>
           </div>
           <div class="card-actions">
             <button class="btn btn-primary" ${locked ? 'disabled' : ''} onclick="startStealMission('${d.id}')">
-              ${locked ? 'НЕДОСТУПНО' : 'ВЫЙТИ НА ДЕЛО'}
+              ${locked ? 'РАЙОН ЗАКРЫТ' : 'ВЫЙТИ НА ДЕЛО'}
             </button>
           </div>
         `;
@@ -1713,21 +1763,21 @@
     window.startStealMission = function(districtId) {
       if (isPlayerJailed()) return;
       if (state.garage.length >= state.maxSlots) {
-        toast('Отстойник переполнен! Продай или разбери машину в гараже.', 'var(--danger)');
+        toast('Отстойник переполнен! Продай или разбери тачку в гараже.', 'var(--vice-danger)');
         return;
       }
       if (state.heat >= 100) {
-        toast('Слишком высокий розыск (100%)! Сначала заляг на дно.', 'var(--danger)');
+        toast('5 звёзд розыска! Сначала сбрось хвост.', 'var(--vice-danger)');
         return;
       }
 
       const dist = DISTRICTS.find(d => d.id === districtId);
       const targetId = dist.pool[Math.floor(Math.random() * dist.pool.length)];
       const targetCar = CAR_CATALOG.find(c => c.id === targetId);
-      const tier = targetCar.tier; // 1..4 определяет сложность всех 3 этапов
+      const tier = targetCar.tier;
 
       const totalTime = Math.max(24, 38 - tier * 3);
-      const pinCount = 2 + tier; // Tier 1: 3 пина, Tier 2: 4, Tier 3: 5, Tier 4: 6
+      const pinCount = 2 + tier;
       const pins = [];
       for (let i = 0; i < pinCount; i++) {
         pins.push({
@@ -1738,7 +1788,7 @@
         });
       }
 
-      const codeLen = 2 + tier; // Tier 1: 3 цифры, Tier 4: 6 цифр
+      const codeLen = 2 + tier;
       const targetCode = [];
       for (let i = 0; i < codeLen; i++) targetCode.push(Math.floor(Math.random() * 10));
 
@@ -1747,25 +1797,18 @@
         district: dist,
         targetCar: targetCar,
         tier: tier,
-        stage: 1, // 1 = Сигнализация, 2 = Дверной замок, 3 = Иммобилайзер и запуск
+        stage: 1,
         timeLeft: totalTime,
         lastFrameTime: performance.now(),
-
-        // Этап 1: Перехват частоты сигнализации
         s1TargetFreq: 2.0 + Math.floor(Math.random() * 6) * 0.5,
-        s1TargetHarmonic: tier >= 3 ? (0.4 + Math.random() * 0.4) : 0,
         s1PlayerFreq: 1.5,
         s1Phase: 0,
         s1HoldTuneDir: 0,
-
-        // Этап 2: Цилиндровый замок двери
         s2Pins: pins,
         s2CurrentIdx: 0,
         s2ShearMin: 0.44 - Math.max(0, (tier - 1) * 0.015),
         s2ShearMax: 0.56 + Math.max(0, (tier - 1) * 0.015),
-
-        // Этап 3: Иммобилайзер (код) + Стартер (удержание)
-        s3SubPhase: 'code', // 'code' -> 'starter'
+        s3SubPhase: 'code',
         s3Code: targetCode,
         s3CodeIdx: 0,
         s3RollingDigit: 0,
@@ -1775,7 +1818,7 @@
         s3HoldingStarter: false
       };
 
-      document.getElementById('lpTitle').textContent = `УГОН: ${targetCar.name.toUpperCase()} (TIER ${tier})`;
+      document.getElementById('lpTitle').textContent = `${targetCar.name} (TIER ${tier})`;
       document.getElementById('lockpickModal').classList.add('open');
       initAudio();
       setupStageUI(1);
@@ -1797,12 +1840,12 @@
       const desc = document.getElementById('lpTargetDesc');
 
       if (stageNum === 1) {
-        desc.textContent = 'ЭТАП 1/3: Подбери частоту граббера под сигнал штатной сигнализации и зафиксируй её.';
+        desc.textContent = 'ЭТАП 1/3: Подгони частоту сканера под сигнал сигнализации и зафиксируй.';
         controls.innerHTML = `
-          <button class="btn" id="btnFreqDown">ЧАСТОТА - [←]</button>
-          <button class="btn btn-primary" id="btnLockFreq">ЗАФИКСИРОВАТЬ [SPACE]</button>
-          <button class="btn" id="btnFreqUp">ЧАСТОТА + [→]</button>
-          <button class="btn btn-danger" style="flex:0.6;" onclick="abortSteal()">СВАЛИТЬ</button>
+          <button class="btn" id="btnFreqDown">ЧАСТОТА -</button>
+          <button class="btn btn-primary" id="btnLockFreq">ЗАФИКСИРОВАТЬ</button>
+          <button class="btn" id="btnFreqUp">ЧАСТОТА +</button>
+          <button class="btn btn-danger" style="flex:0.6;" onclick="abortSteal()">УЙТИ</button>
         `;
         const bDown = document.getElementById('btnFreqDown');
         const bUp = document.getElementById('btnFreqUp');
@@ -1812,34 +1855,32 @@
         bUp.onmouseup = bUp.ontouchend = bUp.onmouseleave = () => { if (lockpickState) lockpickState.s1HoldTuneDir = 0; };
         document.getElementById('btnLockFreq').onclick = () => handleLockpickAction();
       } else if (stageNum === 2) {
-        desc.textContent = `ЭТАП 2/3: Подними все ${lockpickState.s2Pins.length} штифтов личинки в зелёную линию сдвига.`;
+        desc.textContent = `ЭТАП 2/3: Выстави все ${lockpickState.s2Pins.length} штифтов в зелёную линию сдвига.`;
         controls.innerHTML = `
-          <button class="btn btn-primary" style="flex:2;" id="btnSetCylinderPin">ПОДНЯТЬ ШТИФТ [SPACE]</button>
-          <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">СВАЛИТЬ</button>
+          <button class="btn btn-primary" style="flex:2;" id="btnSetCylinderPin">ПОДНЯТЬ ШТИФТ</button>
+          <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">УЙТИ</button>
         `;
         document.getElementById('btnSetCylinderPin').onclick = () => handleLockpickAction();
       } else if (stageNum === 3) {
         if (lockpickState.s3SubPhase === 'code') {
-          desc.textContent = 'ЭТАП 3/3: Подбери PIN-код обхода иммобилайзера, ловя нужные цифры.';
+          desc.textContent = 'ЭТАП 3/3: Поймай совпадающие цифры PIN-кода иммобилайзера.';
           controls.innerHTML = `
-            <button class="btn btn-primary" style="flex:2;" id="btnHackDigit">ВВЕСТИ ЦИФРУ [SPACE]</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">СВАЛИТЬ</button>
+            <button class="btn btn-primary" style="flex:2;" id="btnHackDigit">ВВЕСТИ ЦИФРУ</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">УЙТИ</button>
           `;
           document.getElementById('btnHackDigit').onclick = () => handleLockpickAction();
         } else {
-          desc.textContent = 'ЗАПУСК ДВИГАТЕЛЯ: Зажми кнопку стартера и отпусти ровно в зелёной зоне!';
+          desc.textContent = 'ЗАПУСК ДВИГАТЕЛЯ: Зажми стартер и отпусти в зелёной зоне!';
           controls.innerHTML = `
-            <button class="btn btn-lime" style="flex:2;" id="btnHoldStarter">ЗАЖАТЬ СТАРТЕР [SPACE]</button>
-            <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">СВАЛИТЬ</button>
+            <button class="btn btn-lime" style="flex:2;" id="btnHoldStarter">ЗАЖАТЬ СТАРТЕР</button>
+            <button class="btn btn-danger" style="flex:1;" onclick="abortSteal()">УЙТИ</button>
           `;
           const bStart = document.getElementById('btnHoldStarter');
           bStart.onmousedown = bStart.ontouchstart = (e) => {
             e.preventDefault();
             if (lockpickState) lockpickState.s3HoldingStarter = true;
           };
-          bStart.onmouseup = bStart.ontouchend = () => {
-            releaseStarterCrank();
-          };
+          bStart.onmouseup = bStart.ontouchend = () => releaseStarterCrank();
         }
       }
     }
@@ -1863,7 +1904,7 @@
       playTone(130, 'sawtooth', 0.25, 0.15);
       triggerHaptic('error');
       state.heat = Math.min(100, state.heat + Math.ceil(dist.heatGain * 1.25));
-      toast(reasonText + ' (+розыск полиции).', 'var(--danger)');
+      toast(reasonText + ' (+розыск).', 'var(--vice-danger)');
       saveGame();
       renderAll();
     }
@@ -1958,7 +1999,7 @@
       state.rep += 10 * targetCar.tier;
       playTone(880, 'triangle', 0.22);
       triggerHaptic('success');
-      toast(`Мотор завёлся! Угнана ${stolen.name}. Зайди в «Гараж», чтобы перебить VIN или разобрать.`, 'var(--lime)');
+      toast(`Мотор завёлся! Угнана ${stolen.name}. Перебей VIN в Гараже!`, 'var(--vice-lime)');
       saveGame();
       renderAll();
     }
@@ -1981,7 +2022,7 @@
       const W = canvas.width;
       const H = canvas.height;
 
-      ctx.fillStyle = '#111317';
+      ctx.fillStyle = '#0B0614';
       ctx.fillRect(0, 0, W, H);
 
       if (lockpickState.stage === 1) {
@@ -1993,53 +2034,53 @@
         const diff = Math.abs(lockpickState.s1PlayerFreq - lockpickState.s1TargetFreq);
         const synced = diff <= 0.16;
 
-        ctx.strokeStyle = '#1E2229';
+        ctx.strokeStyle = '#1F1235';
         ctx.lineWidth = 1;
         for (let x = 0; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
         for (let y = 0; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-        ctx.strokeStyle = synced ? '#A3E635' : '#EF4444';
+        ctx.strokeStyle = synced ? '#39FF88' : '#FF2E93';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         for (let x = 16; x < W - 16; x += 4) {
           const t = x / W;
-          const y = H / 2 + Math.sin(t * Math.PI * 2 * lockpickState.s1TargetFreq + lockpickState.s1Phase) * 44;
+          const y = H / 2 + Math.sin(t * Math.PI * 2 * lockpickState.s1TargetFreq + lockpickState.s1Phase) * 40;
           if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
-        ctx.strokeStyle = synced ? '#A3E635' : '#FF5E1A';
+        ctx.strokeStyle = synced ? '#39FF88' : '#00F0FF';
         ctx.lineWidth = 2;
         ctx.beginPath();
         for (let x = 16; x < W - 16; x += 4) {
           const t = x / W;
-          const y = H / 2 + Math.sin(t * Math.PI * 2 * lockpickState.s1PlayerFreq + lockpickState.s1Phase) * 44;
+          const y = H / 2 + Math.sin(t * Math.PI * 2 * lockpickState.s1PlayerFreq + lockpickState.s1Phase) * 40;
           if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
-        ctx.fillStyle = '#F3F4F6';
+        ctx.fillStyle = '#FFF5FA';
         ctx.font = '12px monospace';
-        ctx.fillText(`ЧАСТОТА СКАНЕРА: ${lockpickState.s1PlayerFreq.toFixed(2)} МГц`, 16, 22);
-        ctx.fillStyle = synced ? '#A3E635' : '#9CA3AF';
-        ctx.fillText(synced ? 'СИГНАЛ СИНХРОНИЗИРОВАН — ЖМИ ЗАФИКСИРОВАТЬ!' : 'ПОДГОНИ ВОЛНУ СТРЕЛКАМИ / КНОПКАМИ', 16, H - 14);
+        ctx.fillText(`СКАНЕР: ${lockpickState.s1PlayerFreq.toFixed(2)} МГц`, 16, 22);
+        ctx.fillStyle = synced ? '#39FF88' : '#C4B1D9';
+        ctx.fillText(synced ? 'СИГНАЛ СОВПАЛ — ЖМИ ЗАФИКСИРОВАТЬ!' : 'ПОДГОНИ БИРЮЗОВУЮ ВОЛНУ ПОД РОЗОВУЮ', 16, H - 14);
 
       } else if (lockpickState.stage === 2) {
         const pins = lockpickState.s2Pins;
         const count = pins.length;
-        const slotW = (W - 60) / count;
-        const cylTop = 38, cylH = 136;
+        const slotW = (W - 56) / count;
+        const cylTop = 36, cylH = 128;
 
-        ctx.fillStyle = '#181B20';
+        ctx.fillStyle = '#150C24';
         ctx.fillRect(24, cylTop, W - 48, cylH);
-        ctx.strokeStyle = '#434B5C';
+        ctx.strokeStyle = '#3B2363';
         ctx.strokeRect(24, cylTop, W - 48, cylH);
 
         const sy1 = cylTop + cylH * (1 - lockpickState.s2ShearMax);
         const sy2 = cylTop + cylH * (1 - lockpickState.s2ShearMin);
-        ctx.fillStyle = 'rgba(163, 230, 53, 0.22)';
+        ctx.fillStyle = 'rgba(57, 255, 136, 0.22)';
         ctx.fillRect(24, sy1, W - 48, sy2 - sy1);
-        ctx.strokeStyle = '#A3E635';
+        ctx.strokeStyle = '#39FF88';
         ctx.beginPath(); ctx.moveTo(24, (sy1 + sy2) / 2); ctx.lineTo(W - 24, (sy1 + sy2) / 2); ctx.stroke();
 
         pins.forEach((p, idx) => {
@@ -2049,18 +2090,16 @@
             if (p.pos <= 0.06) { p.pos = 0.06; p.dir = 1; }
           }
 
-          const px = 30 + idx * slotW + slotW * 0.2;
+          const px = 28 + idx * slotW + slotW * 0.2;
           const pw = slotW * 0.6;
-          const pinH = 26;
+          const pinH = 24;
           const py = cylTop + cylH * (1 - p.pos) - pinH / 2;
 
-          ctx.fillStyle = p.locked ? '#A3E635' : (idx === lockpickState.s2CurrentIdx ? '#FF5E1A' : '#4B5563');
+          ctx.fillStyle = p.locked ? '#39FF88' : (idx === lockpickState.s2CurrentIdx ? '#FF2E93' : '#4C3375');
           ctx.fillRect(px, py, pw, pinH);
-          ctx.strokeStyle = '#0B0D10';
-          ctx.strokeRect(px, py, pw, pinH);
         });
 
-        ctx.fillStyle = '#9CA3AF';
+        ctx.fillStyle = '#C4B1D9';
         ctx.font = '12px monospace';
         ctx.fillText(`ШТИФТОВ ВЫСТАВЛЕНО: ${lockpickState.s2CurrentIdx} / ${count}`, 24, 24);
 
@@ -2073,34 +2112,34 @@
           }
 
           const code = lockpickState.s3Code;
-          const boxW = 46, gap = 10;
+          const boxW = 42, gap = 8;
           const startX = (W - (code.length * boxW + (code.length - 1) * gap)) / 2;
 
-          ctx.fillStyle = '#9CA3AF';
-          ctx.font = '12px monospace';
-          ctx.fillText('КОД ИММОБИЛАЙЗЕРА — ЛОВИ СОВПАДЕНИЕ ЦИФР:', 24, 28);
+          ctx.fillStyle = '#C4B1D9';
+          ctx.font = '11px monospace';
+          ctx.fillText('КОД ИММОБИЛАЙЗЕРА — ЛОВИ СОВПАДЕНИЕ:', 24, 26);
 
           code.forEach((digit, idx) => {
             const bx = startX + idx * (boxW + gap);
             const isDone = idx < lockpickState.s3CodeIdx;
             const isCurr = idx === lockpickState.s3CodeIdx;
 
-            ctx.fillStyle = isDone ? '#192218' : '#1E2229';
-            ctx.strokeStyle = isDone ? '#A3E635' : (isCurr ? '#FF5E1A' : '#434B5C');
+            ctx.fillStyle = isDone ? 'rgba(57,255,136,0.14)' : '#1F1235';
+            ctx.strokeStyle = isDone ? '#39FF88' : (isCurr ? '#FF2E93' : '#3B2363');
             ctx.lineWidth = 2;
-            ctx.fillRect(bx, 54, boxW, 56);
-            ctx.strokeRect(bx, 54, boxW, 56);
+            ctx.fillRect(bx, 48, boxW, 52);
+            ctx.strokeRect(bx, 48, boxW, 52);
 
-            ctx.fillStyle = isDone ? '#A3E635' : '#F3F4F6';
-            ctx.font = 'bold 24px monospace';
-            ctx.fillText(String(digit), bx + 15, 90);
+            ctx.fillStyle = isDone ? '#39FF88' : '#FFF5FA';
+            ctx.font = 'bold 22px monospace';
+            ctx.fillText(String(digit), bx + 14, 82);
 
             if (isCurr) {
               const match = lockpickState.s3RollingDigit === digit;
-              ctx.fillStyle = match ? '#A3E635' : '#FF5E1A';
-              ctx.fillRect(bx, 122, boxW, 44);
-              ctx.fillStyle = '#111317';
-              ctx.fillText(String(lockpickState.s3RollingDigit), bx + 15, 152);
+              ctx.fillStyle = match ? '#39FF88' : '#00F0FF';
+              ctx.fillRect(bx, 112, boxW, 42);
+              ctx.fillStyle = '#0B0614';
+              ctx.fillText(String(lockpickState.s3RollingDigit), bx + 14, 141);
             }
           });
         } else {
@@ -2114,23 +2153,23 @@
             }
           }
 
-          const bx = 32, by = 82, bw = W - 64, bh = 38;
-          ctx.fillStyle = '#1E2229';
+          const bx = 28, by = 78, bw = W - 56, bh = 36;
+          ctx.fillStyle = '#1F1235';
           ctx.fillRect(bx, by, bw, bh);
-          ctx.strokeStyle = '#434B5C';
+          ctx.strokeStyle = '#3B2363';
           ctx.strokeRect(bx, by, bw, bh);
 
-          ctx.fillStyle = 'rgba(163, 230, 53, 0.28)';
+          ctx.fillStyle = 'rgba(57, 255, 136, 0.28)';
           ctx.fillRect(bx + bw * 0.72, by, bw * 0.18, bh);
-          ctx.strokeStyle = '#A3E635';
+          ctx.strokeStyle = '#39FF88';
           ctx.strokeRect(bx + bw * 0.72, by, bw * 0.18, bh);
 
-          ctx.fillStyle = '#FF5E1A';
+          ctx.fillStyle = '#FF2E93';
           ctx.fillRect(bx, by, bw * lockpickState.s3StarterCharge, bh);
 
-          ctx.fillStyle = '#F3F4F6';
-          ctx.font = '12px monospace';
-          ctx.fillText('ЗАЖМИ СТАРТЕР И ОТПУСТИ В ЗЕЛЁНОЙ ЗОНЕ ЗАЖИГАНИЯ', bx, 54);
+          ctx.fillStyle = '#FFF5FA';
+          ctx.font = '11px monospace';
+          ctx.fillText('ЗАЖМИ СТАРТЕР И ОТПУСТИ В ЗЕЛЁНОЙ ЗОНЕ', bx, 52);
         }
       }
 
@@ -2144,10 +2183,10 @@
       const bribeBtn = document.getElementById('btnAttemptBribe');
       if (state.cash < bribeCost) {
         bribeBtn.disabled = true;
-        bribeBtn.textContent = `НЕ ХВАТАЕТ КЭША НА ВЗЯТКУ ($${bribeCost.toLocaleString()})`;
+        bribeBtn.textContent = `НЕ ХВАТАЕТ КЭША ($${bribeCost.toLocaleString()})`;
       } else {
         bribeBtn.disabled = false;
-        bribeBtn.textContent = `ДАТЬ ВЗЯТКУ $${bribeCost.toLocaleString()} (ШАНС 50/50)`;
+        bribeBtn.textContent = `ДАТЬ ВЗЯТКУ $${bribeCost.toLocaleString()} (50/50)`;
       }
       playPoliceSiren();
       document.getElementById('copBustModal').classList.add('open');
@@ -2164,13 +2203,13 @@
       if (Math.random() < COP_BRIBE_SUCCESS_CHANCE) {
         pendingCopBustDistrict = null;
         playTone(620, 'triangle', 0.16);
-        toast(`Коп забрал $${bribeCost.toLocaleString()} и отвернулся! Тебе повезло уйти.`, 'var(--lime)');
+        toast(`Коп забрал $${bribeCost.toLocaleString()} и отвернулся! Тебе повезло.`, 'var(--vice-lime)');
         saveGame();
         renderAll();
       } else {
         pendingCopBustDistrict = null;
         playPoliceSiren();
-        toast('ОБОРОТЕНЬ ОТКАЗАЛСЯ! Взятка сгорела, тебя пакуют на 5 лет!', 'var(--danger)');
+        toast('ОБОРОТЕНЬ ОТКАЗАЛСЯ! Тебя пакуют на 5 лет!', 'var(--vice-danger)');
         sendToJail();
       }
     });
@@ -2179,19 +2218,19 @@
       pendingCopBustDistrict = null;
       document.getElementById('copBustModal').classList.remove('open');
       playPoliceSiren();
-      toast('Тебя задержали с поличным. Суд приговорил тебя к 5 годам (5 реальных дней).', 'var(--danger)');
+      toast('Суд приговорил тебя к 5 годам (5 реальных дней).', 'var(--vice-danger)');
       sendToJail();
     });
 
     // ============================================================================
-    // 2. ГАРАЖ И РАЗБОРКА (CHOP SHOP)
+    // 2. ГАРАЖ И РАЗБОРКА
     // ============================================================================
     function renderGarage() {
       const grid = document.getElementById('garageGrid');
       grid.innerHTML = '';
 
       if (state.garage.length === 0) {
-        grid.innerHTML = `<div class="card"><div class="card-title">Отстойник пуст</div><div class="section-sub">Отправляйся во вкладку «1. Угон», чтобы добыть первую тачку.</div></div>`;
+        grid.innerHTML = `<div class="card"><div class="card-title">Отстойник пуст</div><div class="section-sub">Отправляйся во вкладку «Угон», чтобы добыть первую тачку.</div></div>`;
         return;
       }
 
@@ -2216,10 +2255,10 @@
               </div>
             </div>
             <div class="car-preview-wrap" style="margin-top:8px;">
-              <canvas id="prev_${car.uid}" width="320" height="110"></canvas>
+              <canvas id="prev_${car.uid}" width="360" height="112"></canvas>
             </div>
             <div class="specs-row" style="margin-top:8px;">
-              <span>Класс: Tier ${base.tier}</span>
+              <span>Tier ${base.tier}</span>
               <span>•</span>
               <span>Сбыт: $${sellPrice.toLocaleString()}</span>
               <span>•</span>
@@ -2229,10 +2268,10 @@
           <div class="card-actions">
             ${car.isHot
               ? `<button class="btn btn-primary" onclick="cleanCarVIN('${car.uid}', ${cleanCost})">ПЕРЕБИТЬ VIN ($${cleanCost})</button>`
-              : `<button class="btn ${isSelected ? 'btn-lime' : ''}" onclick="selectActiveCar('${car.uid}')">${isSelected ? 'АКТИВНА' : 'ВЫБРАТЬ ДЛЯ ГОНОК'}</button>`
+              : `<button class="btn ${isSelected ? 'btn-lime' : ''}" onclick="selectActiveCar('${car.uid}')">${isSelected ? 'ВЫБРАНА' : 'В ГОНКИ'}</button>`
             }
             <button class="btn" onclick="sellCar('${car.uid}', ${sellPrice})">ПРОДАТЬ ($${sellPrice})</button>
-            <button class="btn btn-danger" onclick="chopCar('${car.uid}', ${chopParts})">В РАЗБОР (+${chopParts})</button>
+            <button class="btn btn-danger" onclick="chopCar('${car.uid}', ${chopParts})">РАЗБОР (+${chopParts})</button>
           </div>
         `;
         grid.appendChild(card);
@@ -2240,16 +2279,15 @@
         const cnv = document.getElementById('prev_' + car.uid);
         if (cnv) {
           const ctx = cnv.getContext('2d');
-          ctx.fillStyle = '#111317';
-          ctx.fillRect(0, 0, cnv.width, cnv.height);
-          drawSideProfileCar(ctx, car, cnv.width / 2, cnv.height - 16, 1.25);
+          ctx.clearRect(0, 0, cnv.width, cnv.height);
+          drawSideProfileCar(ctx, car, cnv.width / 2, cnv.height - 16, 1.3);
         }
       });
     }
 
     window.cleanCarVIN = function(uid, cost) {
       if (state.cash < cost) {
-        toast('Недостаточно кэша для перебивки номеров и перекраски!', 'var(--danger)');
+        toast('Недостаточно кэша для перебивки номеров!', 'var(--vice-danger)');
         return;
       }
       const car = state.garage.find(c => c.uid === uid);
@@ -2258,7 +2296,8 @@
       car.isHot = false;
       state.activeCarUid = car.uid;
       playTone(540, 'triangle', 0.14);
-      toast(`Номера перебиты! ${car.name} теперь чиста и готова к уличным гонкам.`, 'var(--lime)');
+      triggerHaptic('success');
+      toast(`Номера перебиты! ${car.name} готова к гонкам.`, 'var(--vice-lime)');
       saveGame();
       renderAll();
     };
@@ -2268,13 +2307,14 @@
       if (!car || car.isHot) return;
       state.activeCarUid = uid;
       playTone(480, 'square', 0.06);
+      triggerHaptic('light');
       saveGame();
       renderAll();
     };
 
     window.sellCar = function(uid, price) {
       if (state.garage.length <= 1) {
-        toast('Нельзя продать последнюю машину в гараже!', 'var(--danger)');
+        toast('Нельзя продать последнюю машину!', 'var(--vice-danger)');
         return;
       }
       state.garage = state.garage.filter(c => c.uid !== uid);
@@ -2284,14 +2324,14 @@
         state.activeCarUid = nextClean ? nextClean.uid : null;
       }
       playTone(720, 'triangle', 0.12);
-      toast(`Машина продана скупщику за $${price.toLocaleString()}.`, 'var(--lime)');
+      toast(`Продано за $${price.toLocaleString()}.`, 'var(--vice-lime)');
       saveGame();
       renderAll();
     };
 
     window.chopCar = function(uid, partsGain) {
       if (state.garage.length <= 1) {
-        toast('Нельзя пустить под пресс последнюю машину!', 'var(--danger)');
+        toast('Нельзя распилить последнюю машину!', 'var(--vice-danger)');
         return;
       }
       state.garage = state.garage.filter(c => c.uid !== uid);
@@ -2301,20 +2341,20 @@
         state.activeCarUid = nextClean ? nextClean.uid : null;
       }
       playTone(180, 'sawtooth', 0.18);
-      toast(`Кузов распилен на запчасти: получено +${partsGain} деталей.`, 'var(--cyan)');
+      toast(`Разобрано на детали: +${partsGain} шт.`, 'var(--vice-cyan)');
       saveGame();
       renderAll();
     };
 
     // ============================================================================
-    // 3. ТЮНИНГ-АТЕЛЬЕ И ПРИМЕНЕНИЕ СТАЙЛИНГА
+    // 3. ТЮНИНГ-АТЕЛЬЕ
     // ============================================================================
     const UPGRADE_DEFS = [
-      { key: 'engine', name: 'Двигатель и Турбонаддув', desc: '+Максимальная скорость и разгон (+22 PI)' },
-      { key: 'gearbox', name: 'Спортивная КПП и Сцепление', desc: '+Быстрое переключение и старт (+14 PI)' },
-      { key: 'suspension', name: 'Койловеры и Занижение', desc: '+Зацеп на старте и клиренс (+10 PI)' },
-      { key: 'nitro', name: 'Система закиси азота (N2O)', desc: '+Мощность и запас баллона нитро (+18 PI)' },
-      { key: 'aero', name: 'Аэродинамический обвес', desc: '+Прижимная сила и антикрыло (+12 PI)' }
+      { key: 'engine', name: 'Двигатель и Турбина', desc: '+Скорость и разгон (+22 PI)' },
+      { key: 'gearbox', name: 'Спортивная КПП', desc: '+Быстрый старт (+14 PI)' },
+      { key: 'suspension', name: 'Койловеры и Занижение', desc: '+Зацеп и клиренс (+10 PI)' },
+      { key: 'nitro', name: 'Закись азота (N2O)', desc: '+Мощность и запас баллона (+18 PI)' },
+      { key: 'aero', name: 'Аэро-обвес и Спойлер', desc: '+Прижимная сила (+12 PI)' }
     ];
 
     function renderTuning() {
@@ -2322,7 +2362,7 @@
       const car = state.garage.find(c => c.uid === state.activeCarUid);
 
       if (!car || car.isHot) {
-        wrap.innerHTML = `<div class="card"><div class="card-title">Нет активной «чистой» машины</div><div class="section-sub">Перебей номера в Гараже и выбери машину для гонок, чтобы начать тюнинг.</div></div>`;
+        wrap.innerHTML = `<div class="card"><div class="card-title">Нет активной «чистой» машины</div><div class="section-sub">Перебей VIN в Гараже и выбери тачку, чтобы тюнинговать её.</div></div>`;
         return;
       }
 
@@ -2331,37 +2371,35 @@
 
       let cosmeticsHtml = '';
       if (ownedItems.length === 0) {
-        cosmeticsHtml = `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Купленных элементов стайлинга пока нет. Загляни во вкладку «5. Чёрный рынок».</div>`;
+        cosmeticsHtml = `<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Купленного стайлинга пока нет. Загляни на «Рынок».</div>`;
       } else {
         cosmeticsHtml = `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">` +
           ownedItems.map(item => {
             const isEquipped = car.cosmetics[item.type] === item.value;
-            return `<button class="btn ${isEquipped ? 'btn-gold' : ''}" style="font-size:11px; padding:5px 8px;" onclick="toggleCarCosmetic('${item.type}', '${item.value}')">${isEquipped ? '✓ ' : ''}${item.name}</button>`;
+            return `<button class="btn ${isEquipped ? 'btn-gold' : ''}" style="font-size:10px; min-height:32px; padding:4px 8px;" onclick="toggleCarCosmetic('${item.type}', '${item.value}')">${isEquipped ? '✓ ' : ''}${item.name}</button>`;
           }).join('') +
         `</div>`;
       }
 
       wrap.innerHTML = `
-        <div class="tuning-layout">
+        <div class="stack-list">
           <div class="card">
+            <div class="card-header">
+              <div class="card-title">${car.name}</div>
+              <span class="badge badge-pi">PI ${pi}</span>
+            </div>
+            <div class="showcase-canvas-box">
+              <canvas id="tuningShowcaseCanvas" width="420" height="165"></canvas>
+            </div>
             <div>
-              <div class="card-header">
-                <div class="card-title">${car.name}</div>
-                <span class="badge badge-pi">PI ${pi}</span>
+              <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">ПОКРАСКА КУЗОВА:</div>
+              <div class="color-swatches">
+                ${PAINT_PALETTE.map(hex => `<div class="swatch ${car.color === hex ? 'active' : ''}" style="background:${hex};" onclick="paintActiveCar('${hex}')"></div>`).join('')}
               </div>
-              <div class="showcase-canvas-box" style="margin-top:10px;">
-                <canvas id="tuningShowcaseCanvas" width="420" height="180"></canvas>
-              </div>
-              <div style="margin-top:12px;">
-                <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">ПОКРАСКА КУЗОВА (БЕСПЛАТНО В БОКСЕ):</div>
-                <div class="color-swatches">
-                  ${PAINT_PALETTE.map(hex => `<div class="swatch ${car.color === hex ? 'active' : ''}" style="background:${hex};" onclick="paintActiveCar('${hex}')"></div>`).join('')}
-                </div>
-              </div>
-              <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:10px;">
-                <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold);">ЭКСКЛЮЗИВНЫЙ СТАЙЛИНГ (ЧЁРНЫЙ РЫНОК):</div>
-                ${cosmeticsHtml}
-              </div>
+            </div>
+            <div style="border-top:1px solid var(--border); padding-top:8px;">
+              <div style="font-family:var(--font-mono); font-size:10px; color:var(--vice-gold);">СТАЙЛИНГ С ЧЁРНОГО РЫНКА:</div>
+              ${cosmeticsHtml}
             </div>
           </div>
 
@@ -2378,12 +2416,12 @@
               return `
                 <div class="upgrade-row">
                   <div>
-                    <div style="font-family:var(--font-mono); font-weight:700; font-size:13px;">${uDef.name}</div>
+                    <div style="font-weight:700; font-size:13px;">${uDef.name}</div>
                     <div style="font-size:11px; color:var(--text-muted);">${uDef.desc}</div>
                     <div class="pips">${pips}</div>
                   </div>
-                  <button class="btn btn-primary" ${canBuy ? '' : 'disabled'} onclick="buyUpgrade('${uDef.key}', ${cashCost}, ${partsCost})">
-                    ${lvl >= maxLvl ? 'MAX' : `$${cashCost} + ${partsCost} ДЕТ.`}
+                  <button class="btn btn-primary" style="min-height:38px; font-size:11px; padding:6px 10px;" ${canBuy ? '' : 'disabled'} onclick="buyUpgrade('${uDef.key}', ${cashCost}, ${partsCost})">
+                    ${lvl >= maxLvl ? 'MAX' : `$${cashCost}<br>+${partsCost} дет.`}
                   </button>
                 </div>
               `;
@@ -2395,9 +2433,8 @@
       const sc = document.getElementById('tuningShowcaseCanvas');
       if (sc) {
         const ctx = sc.getContext('2d');
-        ctx.fillStyle = '#111317';
-        ctx.fillRect(0, 0, sc.width, sc.height);
-        drawSideProfileCar(ctx, car, sc.width / 2, sc.height - 26, 1.75, { showFlame: true });
+        ctx.clearRect(0, 0, sc.width, sc.height);
+        drawSideProfileCar(ctx, car, sc.width / 2, sc.height - 24, 1.65, { showFlame: true });
       }
     }
 
@@ -2428,13 +2465,14 @@
       state.parts -= partsCost;
       car.upgrades[key]++;
       playTone(600, 'square', 0.1);
-      toast(`Установлен апгрейд: ${key.toUpperCase()} (Ур. ${car.upgrades[key]})`, 'var(--accent)');
+      triggerHaptic('medium');
+      toast(`Установлен апгрейд: ${key.toUpperCase()} (Ур. ${car.upgrades[key]})`, 'var(--vice-pink)');
       saveGame();
       renderAll();
     };
 
     // ============================================================================
-    // 4. УЛИЧНЫЕ ГОНКИ (2D SIDE-SCROLLING DRAG SPRINT)
+    // 4. УЛИЧНЫЕ ГОНКИ (2D SIDE-SCROLLING DRAG В СТИЛЕ ВАЙС-СИТИ)
     // ============================================================================
     let raceState = {
       running: false,
@@ -2464,9 +2502,9 @@
       const car = state.garage.find(c => c.uid === state.activeCarUid);
       const badge = document.getElementById('activeRaceCarBadge');
       if (car && !car.isHot) {
-        badge.textContent = `Болид: ${car.name} (PI ${calcCarPI(car)})`;
+        badge.textContent = `${car.name} (PI ${calcCarPI(car)})`;
       } else {
-        badge.textContent = 'Болид: НЕ ВЫБРАН';
+        badge.textContent = 'НЕТ БОЛИДА';
       }
 
       const grid = document.getElementById('rivalsGrid');
@@ -2481,11 +2519,11 @@
               <div class="card-title">${r.name}</div>
               <span class="badge badge-pi">PI ${r.pi}</span>
             </div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Тачка: ${rBase.name}</div>
-            <div class="specs-row" style="margin-top:8px;">
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">Авто: ${rBase.name}</div>
+            <div class="specs-row" style="margin-top:6px;">
               <span>Ставка: $${r.bet}</span>
               <span>•</span>
-              <span style="color:var(--lime);">Приз: $${r.prize}</span>
+              <span style="color:var(--vice-lime);">Приз: $${r.prize}</span>
               <span>•</span>
               <span>+${r.rep} REP</span>
             </div>
@@ -2506,10 +2544,10 @@
       const cnv = document.getElementById('raceCanvas');
       if (!cnv) return;
       const ctx = cnv.getContext('2d');
-      drawRaceWorld(ctx, cnv.width, cnv.height, 0, 0);
+      drawRaceWorld(ctx, cnv.width, cnv.height, 0, 0, false);
       const car = state.garage.find(c => c.uid === state.activeCarUid);
       if (car) {
-        drawSideProfileCar(ctx, car, 210, cnv.height - 34, 1.35);
+        drawSideProfileCar(ctx, car, 150, cnv.height - 26, 1.15);
       }
     }
 
@@ -2517,12 +2555,12 @@
       if (isPlayerJailed() || raceState.running) return;
       const car = state.garage.find(c => c.uid === state.activeCarUid);
       if (!car || car.isHot) {
-        toast('Выбери «чистую» машину для гонок в Гараже!', 'var(--danger)');
+        toast('Выбери «чистую» машину для гонок в Гараже!', 'var(--vice-danger)');
         return;
       }
       const rival = RIVALS.find(r => r.id === rivalId);
       if (state.cash < rival.bet) {
-        toast('Не хватает кэша на ставку!', 'var(--danger)');
+        toast('Не хватает кэша на ставку!', 'var(--vice-danger)');
         return;
       }
 
@@ -2560,7 +2598,7 @@
 
       document.getElementById('btnShiftUp').disabled = false;
       document.getElementById('btnNitro').disabled = true;
-      document.getElementById('raceStatusHint').textContent = 'СВЕТОФОР! Жми ПЕРЕДАЧА + ровно на ЗЕЛЁНЫЙ сигнал для Launch Control!';
+      document.getElementById('raceStatusHint').textContent = 'СВЕТОФОР! Жми ПЕРЕДАЧА + ровно на ЗЕЛЁНЫЙ сигнал!';
       renderRaceTab();
       requestAnimationFrame(loopRace);
     };
@@ -2577,8 +2615,9 @@
           raceState.smokeTimer = 0.85;
           raceState.flameTimer = 0.35;
           document.getElementById('btnNitro').disabled = false;
-          document.getElementById('raceStatusHint').textContent = 'PERFECT LAUNCH! Держи обороты и жми нитро!';
+          document.getElementById('raceStatusHint').textContent = 'PERFECT LAUNCH! Держи обороты!';
           playBackfire();
+          triggerHaptic('heavy');
         } else {
           raceState.phase = 'racing';
           raceState.pGear = 1;
@@ -2587,6 +2626,7 @@
           document.getElementById('btnNitro').disabled = false;
           document.getElementById('raceStatusHint').textContent = 'ФАЛЬСТАРТ! Потеря темпа на старте!';
           playTone(140, 'sawtooth', 0.2);
+          triggerHaptic('warning');
         }
         return;
       }
@@ -2600,7 +2640,7 @@
           raceState.flameTimer = 0.4;
           playBackfire();
           triggerHaptic('medium');
-          document.getElementById('raceStatusHint').textContent = `PERFECT SHIFT! Передача ${raceState.pGear} (+ускорение)`;
+          document.getElementById('raceStatusHint').textContent = `PERFECT SHIFT! Передача ${raceState.pGear}`;
         } else {
           playTone(320, 'triangle', 0.08);
           triggerHaptic('light');
@@ -2608,6 +2648,242 @@
         }
       }
     }
+
+    function activateNitro() {
+      if (!raceState.running || raceState.phase !== 'racing') return;
+      if (raceState.pNitro > 10) {
+        raceState.nitroActive = true;
+        playTone(760, 'sawtooth', 0.25, 0.1);
+        triggerHaptic('heavy');
+      }
+    }
+
+    document.getElementById('btnShiftUp').addEventListener('click', shiftGearUp);
+    document.getElementById('btnNitro').addEventListener('click', activateNitro);
+
+    window.addEventListener('keydown', e => {
+      if (isPlayerJailed()) return;
+      if (e.code === 'Space') {
+        if (lockpickState && lockpickState.active) {
+          e.preventDefault();
+          if (lockpickState.stage === 3 && lockpickState.s3SubPhase === 'starter') {
+            lockpickState.s3HoldingStarter = true;
+          } else {
+            handleLockpickAction();
+          }
+        } else if (raceState.running) {
+          e.preventDefault();
+          shiftGearUp();
+        }
+      } else if (e.code === 'ArrowLeft' && lockpickState && lockpickState.active && lockpickState.stage === 1) {
+        lockpickState.s1HoldTuneDir = -1;
+      } else if (e.code === 'ArrowRight' && lockpickState && lockpickState.active && lockpickState.stage === 1) {
+        lockpickState.s1HoldTuneDir = 1;
+      } else if (e.code === 'KeyN' && raceState.running) {
+        activateNitro();
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      if (e.code === 'Space' && lockpickState && lockpickState.active && lockpickState.stage === 3 && lockpickState.s3SubPhase === 'starter') {
+        releaseStarterCrank();
+      } else if ((e.code === 'ArrowLeft' || e.code === 'ArrowRight') && lockpickState) {
+        lockpickState.s1HoldTuneDir = 0;
+      }
+    });
+
+    function loopRace(now) {
+      if (!raceState.running) return;
+      const dt = Math.min(0.05, (now - raceState.lastTime) / 1000);
+      raceState.lastTime = now;
+
+      const cnv = document.getElementById('raceCanvas');
+      const ctx = cnv.getContext('2d');
+
+      if (raceState.phase === 'countdown') {
+        raceState.countdownTimer += dt;
+        const step = Math.min(3, Math.floor(raceState.countdownTimer / 0.85));
+        if (step !== raceState.lightStep) {
+          raceState.lightStep = step;
+          playTone(step === 3 ? 880 : 440, 'square', 0.12);
+          triggerHaptic('light');
+        }
+        if (raceState.countdownTimer >= 3.0) {
+          raceState.phase = 'racing';
+          raceState.pGear = 1;
+          raceState.pSpeed = 10;
+          document.getElementById('btnNitro').disabled = false;
+          document.getElementById('raceStatusHint').textContent = 'СТАРТ! Переключай передачи!';
+        }
+      }
+
+      if (raceState.phase === 'racing') {
+        const playerPI = calcCarPI(raceState.playerCar);
+        const rivalPI = raceState.rival.pi;
+
+        const rMaxSpeed = 52 + rivalPI * 0.14;
+        const rAccel = 16 + rivalPI * 0.045;
+        raceState.rSpeed = Math.min(rMaxSpeed, raceState.rSpeed + rAccel * dt);
+        raceState.rDist += raceState.rSpeed * dt;
+        raceState.rWheelRot += raceState.rSpeed * dt * 0.45;
+
+        const gearCaps = [0, 26, 42, 58, 74, 92, 115];
+        const pMaxOverall = 54 + playerPI * 0.145;
+        const currentGearCap = Math.min(pMaxOverall, gearCaps[raceState.pGear] * (0.75 + playerPI / 500));
+
+        let accel = (17 + playerPI * 0.048) * (1 - (raceState.pGear - 1) * 0.08);
+        if (raceState.nitroActive && raceState.pNitro > 0) {
+          const nitroPower = 1.38 + raceState.playerCar.upgrades.nitro * 0.06;
+          accel *= nitroPower;
+          raceState.pNitro = Math.max(0, raceState.pNitro - 32 * dt);
+          raceState.flameTimer = 0.15;
+          if (raceState.pNitro <= 0) raceState.nitroActive = false;
+        }
+
+        if (raceState.pSpeed < currentGearCap) {
+          raceState.pSpeed += accel * dt;
+        } else {
+          raceState.pSpeed = Math.max(currentGearCap, raceState.pSpeed - 6 * dt);
+        }
+
+        raceState.pRpm = Math.min(1.0, (raceState.pSpeed / Math.max(1, currentGearCap)) * 0.94);
+        raceState.pDist += raceState.pSpeed * dt;
+        raceState.pWheelRot += raceState.pSpeed * dt * 0.45;
+
+        if (raceState.flameTimer > 0) raceState.flameTimer -= dt;
+        if (raceState.smokeTimer > 0) raceState.smokeTimer -= dt;
+
+        if (raceState.pDist >= raceState.distanceTotal || raceState.rDist >= raceState.distanceTotal) {
+          finishRace(raceState.pDist >= raceState.rDist);
+        }
+      }
+
+      document.getElementById('raceGearText').textContent = `ПЕРЕДАЧА: ${raceState.pGear === 0 ? 'N' : raceState.pGear}`;
+      document.getElementById('raceSpeedText').textContent = `${Math.round(raceState.pSpeed * 3.2)} КМ/Ч`;
+      document.getElementById('raceNitroText').textContent = `N2O: ${Math.round(raceState.pNitro)}%`;
+      document.getElementById('rpmFill').style.width = `${Math.round(raceState.pRpm * 100)}%`;
+
+      drawRaceWorld(ctx, cnv.width, cnv.height, raceState.pDist, raceState.lightStep, raceState.phase === 'countdown');
+
+      const basePlayerX = 150;
+      const diffMeters = raceState.rDist - raceState.pDist;
+      const rivalScreenX = basePlayerX + diffMeters * 11;
+
+      drawSideProfileCar(ctx, raceState.rivalCarObj, rivalScreenX, cnv.height - 54, 1.0, {
+        wheelRot: raceState.rWheelRot
+      });
+
+      drawSideProfileCar(ctx, raceState.playerCar, basePlayerX, cnv.height - 22, 1.16, {
+        wheelRot: raceState.pWheelRot,
+        showFlame: raceState.flameTimer > 0,
+        showSmoke: raceState.smokeTimer > 0
+      });
+
+      drawDistanceBar(ctx, cnv.width, raceState.pDist / raceState.distanceTotal, raceState.rDist / raceState.distanceTotal);
+
+      if (raceState.running) requestAnimationFrame(loopRace);
+    }
+
+    function drawRaceWorld(ctx, W, H, distMeters, lightStep = 0, showLights = false) {
+      // Небо заката Вайс-Сити
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H - 68);
+      skyGrad.addColorStop(0, '#0B0614');
+      skyGrad.addColorStop(0.55, '#2A1042');
+      skyGrad.addColorStop(1, '#7A1C5D');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Неоновое солнце Майами
+      ctx.fillStyle = 'rgba(255, 138, 0, 0.25)';
+      ctx.beginPath();
+      ctx.arc(W * 0.78, H - 72, 46, Math.PI, 0);
+      ctx.fill();
+
+      // Силуэты небоскрёбов и пальм Оушен-Драйв
+      const scrollSlow = (distMeters * 4) % 420;
+      for (let i = -1; i < 4; i++) {
+        const bx = i * 420 - scrollSlow;
+        ctx.fillStyle = '#130824';
+        ctx.fillRect(bx + 18, 38, 74, 114);
+        ctx.fillRect(bx + 108, 62, 92, 90);
+        ctx.fillRect(bx + 215, 28, 68, 124);
+        ctx.fillRect(bx + 305, 54, 85, 98);
+
+        // Неоновые вывески на зданиях
+        ctx.fillStyle = '#FF2E93';
+        ctx.fillRect(bx + 26, 52, 42, 4);
+        ctx.fillStyle = '#00F0FF';
+        ctx.fillRect(bx + 225, 44, 38, 4);
+      }
+
+      // Набережная и пальмы
+      const scrollFast = (distMeters * 22) % 210;
+      ctx.fillStyle = '#1F1235';
+      ctx.fillRect(0, H - 76, W, 10);
+
+      for (let i = -1; i < 6; i++) {
+        const px = i * 210 - scrollFast;
+        ctx.fillStyle = '#0B0614';
+        ctx.fillRect(px, H - 142, 4, 68);
+        // Крона пальмы
+        ctx.fillStyle = '#1A0D2E';
+        ctx.beginPath();
+        ctx.ellipse(px + 2, H - 142, 22, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Асфальт
+      ctx.fillStyle = '#140B24';
+      ctx.fillRect(0, H - 66, W, 66);
+
+      // Неоновая разметка полос
+      ctx.fillStyle = '#FF2E93';
+      for (let i = -1; i < 12; i++) {
+        const rx = i * 95 - ((distMeters * 28) % 95);
+        ctx.fillRect(rx, H - 38, 44, 3);
+      }
+
+      // Финиш
+      const finishScreenX = 150 + (402 - distMeters) * 11;
+      if (finishScreenX < W + 60) {
+        ctx.fillStyle = '#00F0FF';
+        ctx.fillRect(finishScreenX, H - 66, 7, 66);
+        ctx.fillStyle = '#FF2E93';
+        ctx.fillRect(finishScreenX + 7, H - 66, 7, 66);
+      }
+
+      // Светофор
+      if (showLights) {
+        ctx.fillStyle = '#0B0614';
+        ctx.strokeStyle = '#00F0FF';
+        ctx.lineWidth = 2;
+        ctx.fillRect(36, 36, 30, 84);
+        ctx.strokeRect(36, 36, 30, 84);
+
+        const colors = ['#FF3B5C', '#FFD13B', '#39FF88'];
+        for (let i = 0; i < 3; i++) {
+          ctx.fillStyle = (lightStep >= i + 1) ? colors[i] : '#23143B';
+          ctx.beginPath();
+          ctx.arc(51, 53 + i * 24, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawDistanceBar(ctx, W, pProg, rProg) {
+      const bx = 18, by = 12, bw = W - 36, bh = 7;
+      ctx.fillStyle = 'rgba(11, 6, 20, 0.85)';
+      ctx.fillRect(bx, by, bw, bh);
+
+      const rx = bx + Math.min(1, rProg) * bw;
+      ctx.fillStyle = '#FF2E93';
+      ctx.fillRect(rx - 4, by - 3, 8, bh + 6);
+
+      const px = bx + Math.min(1, pProg) * bw;
+      ctx.fillStyle = '#00F0FF';
+      ctx.fillRect(px - 4, by - 3, 8, bh + 6);
+    }
+
     function finishRace(playerWon) {
       raceState.running = false;
       raceState.phase = 'finished';
@@ -2620,12 +2896,12 @@
         state.heat = Math.min(100, state.heat + 6);
         playTone(780, 'triangle', 0.25);
         triggerHaptic('success');
-        toast(`ПОБЕДА! Выигрыш $${raceState.rival.prize.toLocaleString()} и +${raceState.rival.rep} REP.`, 'var(--lime)');
+        toast(`ПОБЕДА! +$${raceState.rival.prize.toLocaleString()} и +${raceState.rival.rep} REP.`, 'var(--vice-lime)');
         document.getElementById('raceStatusHint').textContent = `ФИНИШ! Ты обошёл ${raceState.rival.name}!`;
       } else {
         playTone(150, 'sawtooth', 0.3);
         triggerHaptic('error');
-        toast(`ПОРАЖЕНИЕ! ${raceState.rival.name} оказался быстрее. Прокачай тачку в Тюнинге.`, 'var(--danger)');
+        toast(`ПОРАЖЕНИЕ! ${raceState.rival.name} оказался быстрее.`, 'var(--vice-danger)');
         document.getElementById('raceStatusHint').textContent = `ФИНИШ! Соперник пришёл первым.`;
       }
       saveGame();
@@ -2633,12 +2909,12 @@
     }
 
     // ============================================================================
-    // 5. ЧЁРНЫЙ РЫНОК (ДОНАТ-МАГАЗИН БЕЗ PAY-TO-WIN)
+    // 5. ЧЁРНЫЙ РЫНОК
     // ============================================================================
     window.buyTokenPack = function(amount, priceLabel) {
       state.tokens += amount;
       playTone(840, 'triangle', 0.16);
-      toast(`Зачислено +${amount} SC (${priceLabel}). Спасибо за поддержку!`, 'var(--gold)');
+      toast(`Зачислено +${amount} SC (${priceLabel})!`, 'var(--vice-gold)');
       saveGame();
       updateHeader();
       updateJailTimer();
@@ -2661,9 +2937,9 @@
               <div class="card-title">${item.name}</div>
               <span class="badge badge-gold">${item.category}</span>
             </div>
-            <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${item.desc}</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">${item.desc}</p>
           </div>
-          <div class="card-actions" style="margin-top:10px;">
+          <div class="card-actions">
             <button class="btn ${owned ? 'btn-lime' : 'btn-gold'}" ${owned || !canAfford ? 'disabled' : ''} onclick="buyBlackMarketItem('${item.id}')">
               ${owned ? 'КУПЛЕНО (В ТЮНИНГЕ)' : `КУПИТЬ ЗА ${item.price} SC`}
             </button>
@@ -2682,13 +2958,13 @@
 
       if (item.id === 'slot_pack') {
         state.maxSlots = 12;
-        toast('Ангар расширен до 12 парковочных мест!', 'var(--gold)');
+        toast('Ангар расширен до 12 мест!', 'var(--vice-gold)');
       } else {
         const activeCar = state.garage.find(c => c.uid === state.activeCarUid);
         if (activeCar && item.type) {
           activeCar.cosmetics[item.type] = item.value;
         }
-        toast(`Куплено и установлено: ${item.name}!`, 'var(--gold)');
+        toast(`Установлено: ${item.name}!`, 'var(--vice-gold)');
       }
 
       playTone(740, 'triangle', 0.15);
@@ -2696,9 +2972,6 @@
       renderAll();
     };
 
-    // ============================================================================
-    // ИНИЦИАЛИЗАЦИЯ
-    // ============================================================================
     function renderAll() {
       updateHeader();
       renderDistricts();
